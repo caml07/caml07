@@ -8,8 +8,8 @@
     "stars": 1,
     "url": "https://github.com/caml07/camskills"
   },
-  "contributions": 441,
-  "generated_at": "2026-11-29",
+  "contributions": 407,
+  "generated_at": "2026-11-30",
   "languages": {
     "AIDL": 170,
     "Awk": 5874,
@@ -41,7 +41,6 @@
   },
   "login": "caml07",
   "moss_weeks": [
-    10,
     57,
     24,
     0,
@@ -93,7 +92,8 @@
     4,
     6,
     14,
-    22
+    22,
+    0
   ],
   "public_repos": 10,
   "recent_commits": [
@@ -153,7 +153,7 @@
       "fork": false,
       "language": "",
       "name": "FixIt",
-      "pushed_at": "2026-11-29T19:46:15Z",
+      "pushed_at": "2026-11-30T07:14:31Z",
       "stars": 1,
       "url": "https://github.com/caml07/FixIt"
     },
