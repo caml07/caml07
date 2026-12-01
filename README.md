@@ -108,4 +108,4 @@ Support the Windows installer from PowerShell and CMD
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.11.30 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.01 · CAM / 07</sub>
