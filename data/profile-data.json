@@ -1,43 +1,45 @@
 {
   "active_repo": {
-    "description": "skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario",
+    "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
     "fork": false,
-    "language": "JavaScript",
-    "name": "camskills",
-    "pushed_at": "2026-11-24T15:51:39Z",
+    "language": "TypeScript",
+    "name": "FixIt",
+    "pushed_at": "2026-12-03T06:06:52Z",
     "stars": 1,
-    "url": "https://github.com/caml07/camskills"
+    "url": "https://github.com/caml07/FixIt"
   },
-  "contributions": 407,
-  "generated_at": "2026-12-02",
+  "contributions": 544,
+  "generated_at": "2026-12-03",
   "languages": {
     "AIDL": 170,
     "Awk": 5874,
     "Batchfile": 15556,
-    "CSS": 52603,
+    "CSS": 112541,
+    "Dockerfile": 6020,
     "GLSL": 59829,
     "Go": 105216,
-    "HTML": 197194,
+    "HTML": 198580,
     "Java": 2717,
-    "JavaScript": 1223289,
+    "JavaScript": 1552618,
     "Kotlin": 3650384,
     "Makefile": 3383,
     "Mermaid": 21756,
     "Nix": 14554,
+    "PLpgSQL": 10972,
     "PowerShell": 960,
-    "Python": 931991,
+    "Python": 1111710,
     "QML": 16633059,
     "Rust": 149003,
-    "Shell": 1717917,
+    "Shell": 1788700,
     "TLA": 30612,
-    "TypeScript": 4151430
+    "TypeScript": 4624700
   },
   "latest_commit": {
-    "date": "2026-11-24T09:51:37.000-06:00",
-    "message": "Support the Windows installer from PowerShell and CMD",
-    "repo": "camskills",
-    "sha": "8979e74",
-    "url": "https://github.com/caml07/camskills/commit/8979e74ef097775078f3356cf7472b811755bea4"
+    "date": "2026-12-03T00:06:48.000-06:00",
+    "message": "docs: consolidar runbook, arquitectura web y cloud para entrega final",
+    "repo": "FixIt",
+    "sha": "a8841e5",
+    "url": "https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575"
   },
   "login": "caml07",
   "moss_weeks": [
@@ -90,70 +92,70 @@
     4,
     0,
     4,
-    6,
-    14,
-    22,
-    0
+    21,
+    30,
+    114,
+    14
   ],
   "public_repos": 10,
   "recent_commits": [
     {
-      "date": "2026-11-24T09:51:37.000-06:00",
-      "message": "Support the Windows installer from PowerShell and CMD",
-      "repo": "camskills",
-      "sha": "8979e74",
-      "url": "https://github.com/caml07/camskills/commit/8979e74ef097775078f3356cf7472b811755bea4"
+      "date": "2026-12-03T00:06:48.000-06:00",
+      "message": "docs: consolidar runbook, arquitectura web y cloud para entrega final",
+      "repo": "FixIt",
+      "sha": "a8841e5",
+      "url": "https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575"
     },
     {
-      "date": "2026-11-22T22:35:37.000-06:00",
-      "message": "docs: record WayLearn submission and credit Cam Route",
-      "repo": "solana-library",
-      "sha": "2d28a97",
-      "url": "https://github.com/caml07/solana-library/commit/2d28a97aa294ad65051f72e6c6558d20ec1a2673"
+      "date": "2026-12-02T22:53:06.000-06:00",
+      "message": "docs(cloud): consolidar evidencia final, costos, arquitectura y entrega",
+      "repo": "FixIt",
+      "sha": "b2b9ac2",
+      "url": "https://github.com/caml07/FixIt/commit/b2b9ac2b99f294de7e8b8a5c9af9008fb75857ea"
     },
     {
-      "date": "2026-11-22T22:21:15.000-06:00",
-      "message": "docs: align Solana Library scope with delivered Devnet MVP",
-      "repo": "solana-library",
-      "sha": "0e6e097",
-      "url": "https://github.com/caml07/solana-library/commit/0e6e0970382dd22d12217448f261e8d446fd8fae"
+      "date": "2026-12-02T22:52:56.000-06:00",
+      "message": "feat(cloud): registrar runtime Fargate, t\u00fanel HTTPS, migraci\u00f3n y recuperaci\u00f3n",
+      "repo": "FixIt",
+      "sha": "3f6145a",
+      "url": "https://github.com/caml07/FixIt/commit/3f6145af66b776ff14d1cc46fde4ee3ab1f995b8"
     },
     {
-      "date": "2026-11-22T22:13:32.000-06:00",
-      "message": "docs(evidence): publish 26 Devnet screenshots and README gallery",
-      "repo": "solana-library",
-      "sha": "1be1ea6",
-      "url": "https://github.com/caml07/solana-library/commit/1be1ea6076a8b4e81db149a74018d158d4827a33"
+      "date": "2026-12-02T22:52:17.000-06:00",
+      "message": "merge: integrar contrato 0.7.0 y administraci\u00f3n de roles para demo cloud",
+      "repo": "FixIt",
+      "sha": "da560cc",
+      "url": "https://github.com/caml07/FixIt/commit/da560ccfda2ab9499ef0bb56fd790b27a42c6e52"
     },
     {
-      "date": "2026-11-22T21:08:47.000-06:00",
-      "message": "docs(devnet): add Phantom verification checklist",
-      "repo": "solana-library",
-      "sha": "b94db4b",
-      "url": "https://github.com/caml07/solana-library/commit/b94db4b2a9fe285a7e43c05e0d65ceb2ab39418e"
+      "date": "2026-11-30T20:28:27.000-06:00",
+      "message": "fix(web): mostrar etiquetas de rol en usuarios y navegacion movil",
+      "repo": "FixIt",
+      "sha": "a4ec0c8",
+      "url": "https://github.com/caml07/FixIt/commit/a4ec0c8451311dac50991b952333941a82448224"
     },
     {
-      "date": "2026-11-22T21:08:41.000-06:00",
-      "message": "design(web): add cacao and lime book favicon",
-      "repo": "solana-library",
-      "sha": "d8a6d01",
-      "url": "https://github.com/caml07/solana-library/commit/d8a6d015b9cb1320e12fbf4b7976efad08695bf0"
+      "date": "2026-11-30T20:16:18.000-06:00",
+      "message": "feat(auth): habilitar cambio de rol con revocacion y auditoria",
+      "repo": "FixIt",
+      "sha": "31ac714",
+      "url": "https://github.com/caml07/FixIt/commit/31ac714d5666e0d70b00f9ea8bff9f1a7c2661bb"
     },
     {
-      "date": "2026-11-22T20:32:07.000-06:00",
-      "message": "docs(devnet): publish live Explorer evidence and verified catalog",
-      "repo": "solana-library",
-      "sha": "6d7c9ce",
-      "url": "https://github.com/caml07/solana-library/commit/6d7c9ce2cabbb6d9cd0eaeb0437a48eeff76a7a9"
+      "date": "2026-11-30T20:14:08.000-06:00",
+      "message": "docs(contracts): definir cambio administrativo de rol 0.7.0",
+      "repo": "FixIt",
+      "sha": "c9bd9c7",
+      "url": "https://github.com/caml07/FixIt/commit/c9bd9c736ce3bad990c824a5b1f39c354e65a8a3"
     }
   ],
   "repos": [
     {
       "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
       "fork": false,
-      "language": "",
+      "language": "TypeScript",
       "name": "FixIt",
-      "pushed_at": "2026-12-01T02:28:29Z",
+      "pushed_at": "2026-12-03T06:06:52Z",
       "stars": 1,
       "url": "https://github.com/caml07/FixIt"
     },

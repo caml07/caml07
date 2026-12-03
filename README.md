@@ -11,15 +11,15 @@
 
 ## DECK / NOW
 
-### [camskills](https://github.com/caml07/camskills)
+### [FixIt](https://github.com/caml07/FixIt)
 
-skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario
+Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT
 
-`JAVASCRIPT` · `ORIGINAL` · `★ 1`
+`TYPESCRIPT` · `ORIGINAL` · `★ 1`
 
 **LAST SIGNAL**<br>
-[`8979e74`](https://github.com/caml07/camskills/commit/8979e74ef097775078f3356cf7472b811755bea4) · `2026.11.24` · `09:51`<br>
-Support the Windows installer from PowerShell and CMD
+[`a8841e5`](https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575) · `2026.12.03` · `00:06`<br>
+docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ---
 
@@ -33,13 +33,13 @@ Support the Windows installer from PowerShell and CMD
 
 ## BANK / PUBLIC
 
-`  ○ 01` **[FixIt](https://github.com/caml07/FixIt)** `— / PUBLIC`
+`▌ ● 01` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / NOW`
 <sub>Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT</sub>
 
 `  ○ 02` **[Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI)** `— / FORK`
 <sub>public repository.</sub>
 
-`▌ ● 03` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / NOW`
+`  ○ 03` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / PUBLIC`
 <sub>skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario</sub>
 
 `  ○ 04` **[solana-library](https://github.com/caml07/solana-library)** `TYPESCRIPT / PUBLIC`
@@ -74,26 +74,26 @@ Support the Windows installer from PowerShell and CMD
 ## LOG / RECENT
 
 ```text
-2026.11.24 09:51  8979e74  camskills
-  Support the Windows installer from PowerShell and CMD
+2026.12.03 00:06  a8841e5  FixIt
+  docs: consolidar runbook, arquitectura web y cloud para entrega final
 
-2026.11.22 22:35  2d28a97  solana-library
-  docs: record WayLearn submission and credit Cam Route
+2026.12.02 22:53  b2b9ac2  FixIt
+  docs(cloud): consolidar evidencia final, costos, arquitectura y entrega
 
-2026.11.22 22:21  0e6e097  solana-library
-  docs: align Solana Library scope with delivered Devnet MVP
+2026.12.02 22:52  3f6145a  FixIt
+  feat(cloud): registrar runtime Fargate, túnel HTTPS, migración y recuperación
 
-2026.11.22 22:13  1be1ea6  solana-library
-  docs(evidence): publish 26 Devnet screenshots and README gallery
+2026.12.02 22:52  da560cc  FixIt
+  merge: integrar contrato 0.7.0 y administración de roles para demo cloud
 
-2026.11.22 21:08  b94db4b  solana-library
-  docs(devnet): add Phantom verification checklist
+2026.11.30 20:28  a4ec0c8  FixIt
+  fix(web): mostrar etiquetas de rol en usuarios y navegacion movil
 
-2026.11.22 21:08  d8a6d01  solana-library
-  design(web): add cacao and lime book favicon
+2026.11.30 20:16  31ac714  FixIt
+  feat(auth): habilitar cambio de rol con revocacion y auditoria
 
-2026.11.22 20:32  6d7c9ce  solana-library
-  docs(devnet): publish live Explorer evidence and verified catalog
+2026.11.30 20:14  c9bd9c7  FixIt
+  docs(contracts): definir cambio administrativo de rol 0.7.0
 ```
 
 ---
@@ -108,4 +108,4 @@ Support the Windows installer from PowerShell and CMD
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.02 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.03 · CAM / 07</sub>
