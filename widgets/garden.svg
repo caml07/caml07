@@ -265,17 +265,17 @@
 <line x1="857.95" y1="103.50" x2="864.15" y2="102.30" stroke="#91b36b" stroke-width=".7" opacity="0.87"/>
 <ellipse cx="868.15" cy="101.40" rx="8.00" ry="3.40" transform="rotate(28 868.15 101.40)" fill="#91b36b" opacity="0.87"/>
 </g>
-<g data-week="52" data-total="14">
-<path d="M 872.00 184.00 Q 868.96 163.33 875.04 142.67" fill="none" stroke="#91b36b" stroke-width="1.06" stroke-linecap="round"/>
-<line x1="872.76" y1="173.67" x2="866.56" y2="172.47" stroke="#91b36b" stroke-width=".7" opacity="0.87"/>
-<ellipse cx="862.56" cy="171.57" rx="8.00" ry="3.40" transform="rotate(-28 862.56 171.57)" fill="#91b36b" opacity="0.87"/>
-<line x1="873.52" y1="163.33" x2="878.98" y2="162.13" stroke="#91b36b" stroke-width=".7" opacity="0.62"/>
-<ellipse cx="881.51" cy="161.23" rx="5.06" ry="2.28" transform="rotate(28 881.51 161.23)" fill="#91b36b" opacity="0.62"/>
-<line x1="874.28" y1="153.00" x2="869.02" y2="151.80" stroke="#91b36b" stroke-width=".7" opacity="0.56"/>
-<ellipse cx="866.91" cy="150.90" rx="4.22" ry="1.96" transform="rotate(-28 866.91 150.90)" fill="#91b36b" opacity="0.56"/>
-<circle cx="875.04" cy="142.67" r="3.4" fill="#e1a33b"/>
-<circle cx="875.04" cy="142.67" r="6.8" fill="none" stroke="#e1a33b" opacity=".24"/>
+<g data-week="52" data-total="17">
+<path d="M 872.00 184.00 Q 868.84 161.94 875.16 139.88" fill="none" stroke="#91b36b" stroke-width="1.09" stroke-linecap="round"/>
+<line x1="872.79" y1="172.97" x2="866.59" y2="171.77" stroke="#91b36b" stroke-width=".7" opacity="0.87"/>
+<ellipse cx="862.59" cy="170.87" rx="8.00" ry="3.40" transform="rotate(-28 862.59 170.87)" fill="#91b36b" opacity="0.87"/>
+<line x1="873.58" y1="161.94" x2="879.05" y2="160.74" stroke="#91b36b" stroke-width=".7" opacity="0.62"/>
+<ellipse cx="881.58" cy="159.84" rx="5.06" ry="2.28" transform="rotate(28 881.58 159.84)" fill="#91b36b" opacity="0.62"/>
+<line x1="874.37" y1="150.91" x2="868.80" y2="149.71" stroke="#91b36b" stroke-width=".7" opacity="0.66"/>
+<ellipse cx="866.06" cy="148.81" rx="5.48" ry="2.44" transform="rotate(-28 866.06 148.81)" fill="#91b36b" opacity="0.66"/>
+<circle cx="875.16" cy="139.88" r="3.4" fill="#e1a33b"/>
+<circle cx="875.16" cy="139.88" r="6.8" fill="none" stroke="#e1a33b" opacity=".24"/>
 </g>
 <text x="28" y="212" class="mono caps" fill="#4e473d" font-size="8">OLD GROWTH</text>
-<text x="872" y="212" text-anchor="end" class="mono caps" fill="#817463" font-size="8">NOW / 544 CONTRIBUTIONS</text>
+<text x="872" y="212" text-anchor="end" class="mono caps" fill="#817463" font-size="8">NOW / 547 CONTRIBUTIONS</text>
 </svg>

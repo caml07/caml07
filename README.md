@@ -108,4 +108,4 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.03 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.04 · CAM / 07</sub>
