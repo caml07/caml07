@@ -9,28 +9,28 @@
     "url": "https://github.com/caml07/FixIt"
   },
   "contributions": 547,
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-05",
   "languages": {
     "AIDL": 170,
     "Awk": 5874,
     "Batchfile": 15556,
-    "CSS": 112541,
+    "CSS": 136693,
     "Dockerfile": 6020,
     "GLSL": 59829,
     "Go": 105216,
-    "HTML": 198580,
+    "HTML": 248434,
     "Java": 2717,
-    "JavaScript": 1552618,
+    "JavaScript": 1568362,
     "Kotlin": 3650384,
     "Makefile": 3383,
     "Mermaid": 21756,
     "Nix": 14554,
     "PLpgSQL": 10972,
     "PowerShell": 960,
-    "Python": 1111710,
+    "Python": 1134673,
     "QML": 16633059,
     "Rust": 149003,
-    "Shell": 1788700,
+    "Shell": 1791637,
     "TLA": 30612,
     "TypeScript": 4624700
   },
@@ -97,7 +97,7 @@
     114,
     17
   ],
-  "public_repos": 10,
+  "public_repos": 12,
   "recent_commits": [
     {
       "date": "2026-12-03T00:06:48.000-06:00",
@@ -151,6 +151,15 @@
   ],
   "repos": [
     {
+      "description": "Simulador de maquinas de Turing para Theory of Computation (web + CLI)",
+      "fork": false,
+      "language": "Python",
+      "name": "Turin",
+      "pushed_at": "2026-12-04T02:15:36Z",
+      "stars": 1,
+      "url": "https://github.com/caml07/Turin"
+    },
+    {
       "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
       "fork": false,
       "language": "TypeScript",
@@ -167,6 +176,15 @@
       "pushed_at": "2026-11-26T05:32:10Z",
       "stars": 0,
       "url": "https://github.com/caml07/Suwayomi-WebUI"
+    },
+    {
+      "description": "public repository.",
+      "fork": false,
+      "language": "HTML",
+      "name": "university-adoptions",
+      "pushed_at": "2026-11-25T17:43:24Z",
+      "stars": 0,
+      "url": "https://github.com/caml07/university-adoptions"
     },
     {
       "description": "skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario",
@@ -241,5 +259,5 @@
       "url": "https://github.com/caml07/spicetify-cat-jam-synced"
     }
   ],
-  "stars": 5
+  "stars": 6
 }

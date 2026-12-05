@@ -33,34 +33,40 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ## BANK / PUBLIC
 
-`▌ ● 01` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / NOW`
+`  ○ 01` **[Turin](https://github.com/caml07/Turin)** `PYTHON / PUBLIC`
+<sub>Simulador de maquinas de Turing para Theory of Computation (web + CLI)</sub>
+
+`▌ ● 02` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / NOW`
 <sub>Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT</sub>
 
-`  ○ 02` **[Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI)** `— / FORK`
+`  ○ 03` **[Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI)** `— / FORK`
 <sub>public repository.</sub>
 
-`  ○ 03` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / PUBLIC`
+`  ○ 04` **[university-adoptions](https://github.com/caml07/university-adoptions)** `HTML / PUBLIC`
+<sub>public repository.</sub>
+
+`  ○ 05` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / PUBLIC`
 <sub>skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario</sub>
 
-`  ○ 04` **[solana-library](https://github.com/caml07/solana-library)** `TYPESCRIPT / PUBLIC`
+`  ○ 06` **[solana-library](https://github.com/caml07/solana-library)** `TYPESCRIPT / PUBLIC`
 <sub>Biblioteca descentralizada en Solana: préstamos de libros con Rust, Anchor y React</sub>
 
-`  ○ 05` **[mihon](https://github.com/caml07/mihon)** `— / FORK`
+`  ○ 07` **[mihon](https://github.com/caml07/mihon)** `— / FORK`
 <sub>Free and open source manga reader for Android</sub>
 
-`  ○ 06` **[iNiR](https://github.com/caml07/iNiR)** `QML / FORK`
+`  ○ 08` **[iNiR](https://github.com/caml07/iNiR)** `QML / FORK`
 <sub>A Niri shell illogical-impulse based - with some modifications..</sub>
 
-`  ○ 07` **[OSF-Atlas](https://github.com/caml07/OSF-Atlas)** `PYTHON / PUBLIC`
+`  ○ 09` **[OSF-Atlas](https://github.com/caml07/OSF-Atlas)** `PYTHON / PUBLIC`
 <sub>An evidence-first archive of Obsidian Soundfields: transcripts, entities, locations and human-reviewed connections.</sub>
 
-`  ○ 08` **[calc-slang-for-calculator-](https://github.com/caml07/calc-slang-for-calculator-)** `PYTHON / PUBLIC`
+`  ○ 10` **[calc-slang-for-calculator-](https://github.com/caml07/calc-slang-for-calculator-)** `PYTHON / PUBLIC`
 <sub>Una calculadora hecha con flask</sub>
 
-`  ○ 09` **[wayvibes-tui](https://github.com/caml07/wayvibes-tui)** `RUST / PUBLIC`
+`  ○ 11` **[wayvibes-tui](https://github.com/caml07/wayvibes-tui)** `RUST / PUBLIC`
 <sub>A native Linux terminal interface for WayVibes, built with Rust, Ratatui and Crossterm.</sub>
 
-`  ○ 10` **[spicetify-cat-jam-synced](https://github.com/caml07/spicetify-cat-jam-synced)** `TYPESCRIPT / FORK`
+`  ○ 12` **[spicetify-cat-jam-synced](https://github.com/caml07/spicetify-cat-jam-synced)** `TYPESCRIPT / FORK`
 <sub>A spicetify extension that lets a cat jam in sync with the beat of your music. UPDATED</sub>
 
 ---
@@ -108,4 +114,4 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.04 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.05 · CAM / 07</sub>
