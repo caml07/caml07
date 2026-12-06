@@ -11,15 +11,15 @@
 
 ## DECK / NOW
 
-### [FixIt](https://github.com/caml07/FixIt)
+### [camskills](https://github.com/caml07/camskills)
 
-Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT
+skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario
 
-`TYPESCRIPT` · `ORIGINAL` · `★ 1`
+`JAVASCRIPT` · `ORIGINAL` · `★ 2`
 
 **LAST SIGNAL**<br>
-[`a8841e5`](https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575) · `2026.12.03` · `00:06`<br>
-docs: consolidar runbook, arquitectura web y cloud para entrega final
+[`926366b`](https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4) · `2026.12.05` · `16:49`<br>
+chore: actualizar CamSkills y reconciliar forks de Impeccable
 
 ---
 
@@ -33,20 +33,20 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ## BANK / PUBLIC
 
-`  ○ 01` **[Turin](https://github.com/caml07/Turin)** `PYTHON / PUBLIC`
-<sub>Simulador de maquinas de Turing para Theory of Computation (web + CLI)</sub>
-
-`▌ ● 02` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / NOW`
+`  ○ 01` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / PUBLIC`
 <sub>Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT</sub>
 
-`  ○ 03` **[Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI)** `— / FORK`
-<sub>public repository.</sub>
-
-`  ○ 04` **[university-adoptions](https://github.com/caml07/university-adoptions)** `HTML / PUBLIC`
-<sub>public repository.</sub>
-
-`  ○ 05` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / PUBLIC`
+`▌ ● 02` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / NOW`
 <sub>skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario</sub>
+
+`  ○ 03` **[Turin](https://github.com/caml07/Turin)** `PYTHON / PUBLIC`
+<sub>Simulador de maquinas de Turing para Theory of Computation (web + CLI)</sub>
+
+`  ○ 04` **[Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI)** `— / FORK`
+<sub>public repository.</sub>
+
+`  ○ 05` **[university-adoptions](https://github.com/caml07/university-adoptions)** `HTML / PUBLIC`
+<sub>public repository.</sub>
 
 `  ○ 06` **[solana-library](https://github.com/caml07/solana-library)** `TYPESCRIPT / PUBLIC`
 <sub>Biblioteca descentralizada en Solana: préstamos de libros con Rust, Anchor y React</sub>
@@ -80,6 +80,9 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 ## LOG / RECENT
 
 ```text
+2026.12.05 16:49  926366b  camskills
+  chore: actualizar CamSkills y reconciliar forks de Impeccable
+
 2026.12.03 00:06  a8841e5  FixIt
   docs: consolidar runbook, arquitectura web y cloud para entrega final
 
@@ -97,9 +100,6 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 2026.11.30 20:16  31ac714  FixIt
   feat(auth): habilitar cambio de rol con revocacion y auditoria
-
-2026.11.30 20:14  c9bd9c7  FixIt
-  docs(contracts): definir cambio administrativo de rol 0.7.0
 ```
 
 ---
@@ -114,4 +114,4 @@ docs: consolidar runbook, arquitectura web y cloud para entrega final
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.05 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.06 · CAM / 07</sub>
