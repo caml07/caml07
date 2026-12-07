@@ -8,8 +8,8 @@
     "stars": 2,
     "url": "https://github.com/caml07/camskills"
   },
-  "contributions": 550,
-  "generated_at": "2026-12-06",
+  "contributions": 499,
+  "generated_at": "2026-12-07",
   "languages": {
     "AIDL": 170,
     "Awk": 5891,
@@ -43,7 +43,6 @@
   },
   "login": "caml07",
   "moss_weeks": [
-    16,
     24,
     0,
     0,
@@ -95,7 +94,8 @@
     21,
     30,
     114,
-    20
+    20,
+    0
   ],
   "public_repos": 12,
   "recent_commits": [

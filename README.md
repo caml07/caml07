@@ -114,4 +114,4 @@ chore: actualizar CamSkills y reconciliar forks de Impeccable
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.06 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.07 · CAM / 07</sub>
