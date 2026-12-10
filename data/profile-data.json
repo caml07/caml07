@@ -1,15 +1,15 @@
 {
   "active_repo": {
-    "description": "skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario",
+    "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
     "fork": false,
-    "language": "JavaScript",
-    "name": "camskills",
-    "pushed_at": "2026-12-05T22:49:34Z",
-    "stars": 2,
-    "url": "https://github.com/caml07/camskills"
+    "language": "TypeScript",
+    "name": "FixIt",
+    "pushed_at": "2026-12-09T23:09:38Z",
+    "stars": 1,
+    "url": "https://github.com/caml07/FixIt"
   },
-  "contributions": 499,
-  "generated_at": "2026-12-09",
+  "contributions": 501,
+  "generated_at": "2026-12-10",
   "languages": {
     "AIDL": 170,
     "Awk": 5891,
@@ -35,11 +35,11 @@
     "TypeScript": 4775169
   },
   "latest_commit": {
-    "date": "2026-12-05T16:49:32.000-06:00",
-    "message": "chore: actualizar CamSkills y reconciliar forks de Impeccable",
-    "repo": "camskills",
-    "sha": "926366b",
-    "url": "https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4"
+    "date": "2026-12-09T17:09:37.000-06:00",
+    "message": "docs(cloud): record authorized residual AWS cleanup",
+    "repo": "FixIt",
+    "sha": "6af183c",
+    "url": "https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4"
   },
   "login": "caml07",
   "moss_weeks": [
@@ -95,10 +95,24 @@
     30,
     114,
     20,
-    0
+    2
   ],
   "public_repos": 12,
   "recent_commits": [
+    {
+      "date": "2026-12-09T17:09:37.000-06:00",
+      "message": "docs(cloud): record authorized residual AWS cleanup",
+      "repo": "FixIt",
+      "sha": "6af183c",
+      "url": "https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4"
+    },
+    {
+      "date": "2026-12-09T16:59:58.000-06:00",
+      "message": "docs(cloud): record verified scheduled teardown and retained resources",
+      "repo": "FixIt",
+      "sha": "bc3e457",
+      "url": "https://github.com/caml07/FixIt/commit/bc3e457338987a53023b539d3b5a111274290b4b"
+    },
     {
       "date": "2026-12-05T16:49:32.000-06:00",
       "message": "chore: actualizar CamSkills y reconciliar forks de Impeccable",
@@ -133,20 +147,6 @@
       "repo": "FixIt",
       "sha": "da560cc",
       "url": "https://github.com/caml07/FixIt/commit/da560ccfda2ab9499ef0bb56fd790b27a42c6e52"
-    },
-    {
-      "date": "2026-11-30T20:28:27.000-06:00",
-      "message": "fix(web): mostrar etiquetas de rol en usuarios y navegacion movil",
-      "repo": "FixIt",
-      "sha": "a4ec0c8",
-      "url": "https://github.com/caml07/FixIt/commit/a4ec0c8451311dac50991b952333941a82448224"
-    },
-    {
-      "date": "2026-11-30T20:16:18.000-06:00",
-      "message": "feat(auth): habilitar cambio de rol con revocacion y auditoria",
-      "repo": "FixIt",
-      "sha": "31ac714",
-      "url": "https://github.com/caml07/FixIt/commit/31ac714d5666e0d70b00f9ea8bff9f1a7c2661bb"
     }
   ],
   "repos": [
@@ -155,7 +155,7 @@
       "fork": false,
       "language": "TypeScript",
       "name": "FixIt",
-      "pushed_at": "2026-12-06T04:21:36Z",
+      "pushed_at": "2026-12-09T23:09:38Z",
       "stars": 1,
       "url": "https://github.com/caml07/FixIt"
     },

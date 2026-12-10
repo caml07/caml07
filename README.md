@@ -11,15 +11,15 @@
 
 ## DECK / NOW
 
-### [camskills](https://github.com/caml07/camskills)
+### [FixIt](https://github.com/caml07/FixIt)
 
-skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario
+Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT
 
-`JAVASCRIPT` · `ORIGINAL` · `★ 2`
+`TYPESCRIPT` · `ORIGINAL` · `★ 1`
 
 **LAST SIGNAL**<br>
-[`926366b`](https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4) · `2026.12.05` · `16:49`<br>
-chore: actualizar CamSkills y reconciliar forks de Impeccable
+[`6af183c`](https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4) · `2026.12.09` · `17:09`<br>
+docs(cloud): record authorized residual AWS cleanup
 
 ---
 
@@ -33,10 +33,10 @@ chore: actualizar CamSkills y reconciliar forks de Impeccable
 
 ## BANK / PUBLIC
 
-`  ○ 01` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / PUBLIC`
+`▌ ● 01` **[FixIt](https://github.com/caml07/FixIt)** `TYPESCRIPT / NOW`
 <sub>Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT</sub>
 
-`▌ ● 02` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / NOW`
+`  ○ 02` **[camskills](https://github.com/caml07/camskills)** `JAVASCRIPT / PUBLIC`
 <sub>skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario</sub>
 
 `  ○ 03` **[Turin](https://github.com/caml07/Turin)** `PYTHON / PUBLIC`
@@ -80,6 +80,12 @@ chore: actualizar CamSkills y reconciliar forks de Impeccable
 ## LOG / RECENT
 
 ```text
+2026.12.09 17:09  6af183c  FixIt
+  docs(cloud): record authorized residual AWS cleanup
+
+2026.12.09 16:59  bc3e457  FixIt
+  docs(cloud): record verified scheduled teardown and retained resources
+
 2026.12.05 16:49  926366b  camskills
   chore: actualizar CamSkills y reconciliar forks de Impeccable
 
@@ -94,12 +100,6 @@ chore: actualizar CamSkills y reconciliar forks de Impeccable
 
 2026.12.02 22:52  da560cc  FixIt
   merge: integrar contrato 0.7.0 y administración de roles para demo cloud
-
-2026.11.30 20:28  a4ec0c8  FixIt
-  fix(web): mostrar etiquetas de rol en usuarios y navegacion movil
-
-2026.11.30 20:16  31ac714  FixIt
-  feat(auth): habilitar cambio de rol con revocacion y auditoria
 ```
 
 ---
@@ -114,4 +114,4 @@ chore: actualizar CamSkills y reconciliar forks de Impeccable
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.09 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.10 · CAM / 07</sub>
