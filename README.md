@@ -114,4 +114,4 @@ docs(cloud): record authorized residual AWS cleanup
 
 ---
 
-<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.10 · CAM / 07</sub>
+<sub>SOURCE / GITHUB GRAPHQL + REST · REFRESH / 6H · UPDATED / 2026.12.11 · CAM / 07</sub>
