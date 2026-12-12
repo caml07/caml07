@@ -2,8 +2,12 @@
 import argparse
 import datetime as dt
 import json
+import math
 import pathlib
+import re
 import subprocess
+import urllib.request
+from html.parser import HTMLParser
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -14,11 +18,6 @@ DATA = ROOT / "data" / "profile-data.json"
 PORTRAITS = ROOT / "portraits"
 LOGIN = "caml07"
 PROFILE_REPO = f"{LOGIN}/{LOGIN}"
-BANNER = r"""   ___                  __ _____
-  / __\__ _ _ __ ___   / // _  / ___ _ __
- / /  / _` | '_ ` _ \ / / \// / / _ \ '_ \
-/ /__| (_| | | | | | / /___/ //\  __/ | | |
-\____/\__,_|_| |_| |_\____/____/\___|_| |_|"""
 WIDTH, HEIGHT = 44, 22
 REFRESH_SECONDS = 6 * 60 * 60
 
@@ -40,13 +39,54 @@ def public_search(resource, query, limit=1, sort=None):
     return result
 
 
+class CalendarParser(HTMLParser):
+    """Read the same anonymous contribution levels displayed on GitHub."""
+
+    def __init__(self):
+        super().__init__()
+        self.days = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs and "data-level" in attrs:
+            self.days[attrs["data-date"]] = int(attrs["data-level"])
+
+
+def fetch_calendar():
+    url = f"https://github.com/users/{LOGIN}/contributions"
+    parser = CalendarParser()
+    request = urllib.request.Request(url, headers={"User-Agent": "camfetch-profile/1.0"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        parser.feed(response.read().decode("utf-8"))
+    if len(parser.days) < 300:
+        raise ValueError("GitHub contribution calendar is incomplete")
+    return parser.days
+
+
+def fetch_atlas():
+    tree = run_gh("api", f"repos/{LOGIN}/OSF-Atlas/git/trees/HEAD?recursive=1")
+    if tree.get("truncated"):
+        raise RuntimeError("OSF-Atlas tree was truncated")
+    paths = [entry["path"] for entry in tree["tree"] if entry["type"] == "blob"]
+    episodes = [int(match.group(1)) for path in paths
+                if (match := re.fullmatch(r"01 Episodes/OSF (\d+) - .+\.md", path))]
+    edges = [list(map(int, match.groups())) for path in paths
+             if (match := re.fullmatch(r"\.osf/decisions/(\d+)-to-(\d+)-confirmed\.md", path))]
+    valid = set(episodes)
+    return {
+        "episodes": sorted(episodes),
+        "entities": sum(path.startswith("02 Entities/") and path.endswith(".md") for path in paths),
+        "connections": sorted(edge for edge in edges if set(edge) <= valid),
+    }
+
+
 def fetch_snapshot(now):
     pages = run_gh("api", "--paginate", "--slurp",
                    f"users/{LOGIN}/repos?per_page=100&type=owner")
     repos = [repo for page in pages for repo in page
              if repo.get("private") is False and repo["full_name"] != PROFILE_REPO]
-    commits = public_search("commits", f"author:{LOGIN}", limit=5, sort="committer-date")
-    prs = public_search("issues", f"author:{LOGIN} is:pr", limit=2, sort="updated")
+    commits = public_search("commits", f"author:{LOGIN}", limit=7, sort="committer-date")
+    prs = public_search("issues", f"author:{LOGIN} is:pr", limit=4, sort="updated")
     recent = []
     for item in commits["items"]:
         repo = item["repository"]
@@ -58,6 +98,24 @@ def fetch_snapshot(now):
             "message": item["commit"]["message"].splitlines()[0],
             "url": item["html_url"],
         })
+    recent_prs = [{
+        "title": item["title"],
+        "repo": item["repository_url"].split("/repos/", 1)[-1],
+        "number": item["number"],
+        "url": item["html_url"],
+        "state": "merged" if item.get("pull_request", {}).get("merged_at") else item["state"],
+    } for item in prs["items"]]
+    languages = {}
+    for repo in repos:
+        if repo["fork"]:
+            continue
+        for name, size in run_gh("api", f"repos/{repo['full_name']}/languages").items():
+            languages[name] = languages.get(name, 0) + size
+    try:
+        calendar = fetch_calendar()
+    except (OSError, ValueError) as error:
+        print(f"Public calendar unavailable: {error}")
+        calendar = {}
     return {
         "login": LOGIN,
         "public_repos": len(repos),
@@ -66,6 +124,12 @@ def fetch_snapshot(now):
         "public_commits": commits["total_count"],
         "public_prs": prs["total_count"],
         "recent_commits": recent,
+        "recent_prs": recent_prs,
+        "calendar": calendar,
+        "languages": languages,
+        "atlas": fetch_atlas(),
+        "repos": [{"name": repo["name"], "url": repo["html_url"], "fork": repo["fork"],
+                   "language": repo["language"]} for repo in repos],
         "generated_at": now.date().isoformat(),
     }
 
@@ -80,95 +144,162 @@ def select_portrait(now, paths=None):
 
 
 def markdown_text(text):
-    return "".join("\\" + c if c in "\\`*_{}[]<>|&" else c for c in str(text))
+    return "".join("\\" + c if c in r"\`*_{}[]<>|&" else c for c in str(text))
 
 
-def render_fetch(snapshot, portrait):
-    art = portrait.read_text(encoding="ascii").splitlines()
-    if len(art) != HEIGHT or any(len(line) > WIDTH for line in art):
+def portrait_rows(portrait):
+    rows = portrait.read_text(encoding="ascii").splitlines()
+    if len(rows) != HEIGHT or any(len(line) > WIDTH for line in rows):
         raise ValueError(f"Invalid portrait size: {portrait.name}")
-    art = [line.ljust(WIDTH) for line in art]
-    fields = [
-        ("role", "little engineer"),
-        ("os", "CachyOS / niri"),
-        ("shell", "fish"),
-        ("notes", "Obsidian"),
-        ("", ""),
-        ("commits", str(snapshot["public_commits"])),
-        ("pull reqs", str(snapshot["public_prs"])),
-        ("repos", str(snapshot["public_repos"])),
-        ("forks", str(snapshot["forks"])),
-        ("stars", str(snapshot["stars"])),
-        ("", ""),
-        ("fieldwork", "OSF-Atlas"),
-    ]
-    box_width = 31
-    lines = [f"{LOGIN}@github", "+" + "-" * box_width + "+"]
-    for key, value in fields:
-        content = f" {key:<10} : {value}" if key else ""
-        lines.append("|" + content.ljust(box_width) + "|")
-    lines.append("+" + "-" * box_width + "+")
-    lines.append("  [ public / open source ]")
-    rows = [f"{left}  {right}".rstrip()
-            for left, right in zip(art, lines + [""] * (len(art) - len(lines)))]
-    return "```text\n" + BANNER + "\n\n" + "\n".join(rows) + "\n```"
+    return [row.ljust(WIDTH) for row in rows]
 
 
 def render_color(snapshot, portrait, output):
-    rows = render_fetch(snapshot, portrait).splitlines()[1:-1]
+    rows = portrait_rows(portrait)
     rgb_rows = portrait.with_suffix(".rgb").read_text(encoding="ascii").splitlines()
     if len(rgb_rows) != HEIGHT or any(len(row) != WIDTH * 6 for row in rgb_rows):
         raise ValueError(f"Invalid portrait colors: {portrait.name}")
-    font = ImageFont.truetype("DejaVuSansMono.ttf", 18)
-    cell = 11
-    line_height = 21
-    padding = 24
-    image = Image.new("RGB", (padding * 2 + cell * max(map(len, rows)),
-                              padding * 2 + line_height * len(rows)), "#14171c")
+    font = ImageFont.truetype("DejaVuSansMono.ttf", 16)
+    cell, line_height, padding = 10, 19, 18
+    image = Image.new("RGB", (padding * 2 + cell * WIDTH, padding * 2 + line_height * HEIGHT), "#171b19")
     draw = ImageDraw.Draw(image)
-    art_start = len(BANNER.splitlines()) + 1
     for y, row in enumerate(rows):
-        ypos = padding + y * line_height
-        if y < art_start:
-            draw.text((padding, ypos), row, font=font, fill="#b9c7ef")
-            continue
-        colors = rgb_rows[y - art_start]
-        for x, glyph in enumerate(row[:WIDTH]):
+        for x, glyph in enumerate(row):
             if glyph == " ":
                 continue
-            raw = colors[x * 6:x * 6 + 6]
-            # Lift dark source colors enough to remain visible on the terminal background.
-            color = tuple(round(int(raw[i:i + 2], 16) * 0.76 + 54) for i in (0, 2, 4))
-            draw.text((padding + x * cell, ypos), glyph, font=font, fill=color)
-        info = row[WIDTH + 2:]
-        xpos = padding + (WIDTH + 2) * cell
-        if ":" in info and info.startswith("|"):
-            label, value = info.split(":", 1)
-            draw.text((xpos, ypos), label + ":", font=font, fill="#9db8e8")
-            draw.text((xpos + (len(label) + 1) * cell, ypos), value, font=font, fill="#e0e4ed")
-        else:
-            draw.text((xpos, ypos), info, font=font, fill="#9db8e8")
+            raw = rgb_rows[y][x * 6:x * 6 + 6]
+            rgb = tuple(round(int(raw[i:i + 2], 16) * 0.79 + 48) for i in (0, 2, 4))
+            draw.text((padding + x * cell, padding + y * line_height), glyph, font=font, fill=rgb)
     image.save(output, optimize=True)
+
+
+def render_atlas(atlas, output):
+    """An episode timeline. Arcs are confirmed decisions in the public vault."""
+    image = Image.new("RGB", (960, 270), "#171b19")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype("DejaVuSansMono.ttf", 15)
+    small = ImageFont.truetype("DejaVuSansMono.ttf", 12)
+    title = ImageFont.truetype("DejaVuSansMono.ttf", 20)
+    episodes = atlas["episodes"]
+    if not episodes:
+        raise ValueError("OSF-Atlas has no episodes")
+    lo, hi = min(episodes), max(episodes)
+    left, right, baseline = 40, 920, 215
+
+    def xpos(number):
+        return left + (number - lo) * (right - left) / max(hi - lo, 1)
+
+    draw.text((40, 20), "OSF / ATLAS", font=title, fill="#c9d3bf")
+    draw.text((40, 51), "CONFIRMED EPISODE CONNECTIONS", font=small, fill="#8b9b86")
+    for source, target in atlas["connections"]:
+        x1, x2 = sorted((xpos(source), xpos(target)))
+        height = min(130, 12 + (x2 - x1) * 0.22)
+        points = [(x1 + (x2 - x1) * t / 40,
+                   baseline - height * math.sin(math.pi * t / 40)) for t in range(41)]
+        draw.line(points, fill="#71836b", width=1)
+    draw.line((left, baseline, right, baseline), fill="#454f46", width=1)
+    linked = {number for edge in atlas["connections"] for number in edge}
+    for number in episodes:
+        x = xpos(number)
+        color = "#c4d2a7" if number in linked else "#58685c"
+        draw.line((x, baseline - (5 if number in linked else 2), x, baseline + 4),
+                  fill=color, width=2 if number in linked else 1)
+    draw.text((left, 234), f"{lo:03d}", font=font, fill="#8b9b86")
+    draw.text((right, 234), f"{hi:03d}", anchor="ra", font=font, fill="#8b9b86")
+    image.save(output, optimize=True)
+
+
+def render_calendar(days):
+    if not days:
+        return "[View contribution history on GitHub](https://github.com/caml07?tab=overview)"
+    dates = {dt.date.fromisoformat(day): level for day, level in days.items()}
+    start = min(dates) - dt.timedelta(days=(min(dates).weekday() + 1) % 7)
+    end = max(dates)
+    weeks = (end - start).days // 7 + 1
+    symbols = "·░▒▓█"
+    labels = ["Sun", "   ", "Tue", "   ", "Thu", "   ", "Sat"]
+    rows = []
+    for offset in range(7):
+        cells = []
+        for week in range(weeks):
+            day = start + dt.timedelta(days=week * 7 + offset)
+            level = dates.get(day)
+            cells.append(symbols[max(0, min(4, level))] if level is not None else " ")
+        rows.append(labels[offset] + "  " + "".join(cells).rstrip())
+    return "#### Contribution history\n\n```text\n" + "\n".join(rows) + "\n```\n<sub>Public profile calendar · low ·░▒▓█ high</sub>"
+
+
+def render_languages(languages):
+    if not languages:
+        return ""
+    total = sum(languages.values())
+    if not total:
+        return ""
+    rows = []
+    for name, size in sorted(languages.items(), key=lambda item: (-item[1], item[0]))[:5]:
+        percent = size * 100 / total
+        blocks = max(1, round(percent / 5))
+        rows.append(f"{name:<14} {'#' * blocks:<20} {percent:5.1f}%")
+    return "#### Languages\n\n```text\n" + "\n".join(rows) + "\n```\n<sub>Language bytes in original public repositories; forks excluded.</sub>"
 
 
 def render_readme(snapshot, portrait):
     template = TEMPLATE.read_text(encoding="utf-8")
-    activity = ["**Recent commits**", ""]
-    for commit in snapshot.get("recent_commits", [])[:3]:
-        activity.append(
-            f"- [`{commit['sha']}`]({commit['url']}) "
-            f"· {markdown_text(commit['repo'])} · {markdown_text(commit['message'])}"
-        )
+    whoami = """<table>
+<tr>
+<td width="36%" align="center"><img src="camfetch.png" width="260" alt="Rotating colored ASCII portrait"></td>
+<td><pre>caml07@github
+
+role    : little engineer
+system  : Linux / Niri
+shell   : fish
+notes   : Obsidian
+study   : computer science</pre></td>
+</tr>
+</table>"""
+    atlas = snapshot.get("atlas", {})
+    atlas_section = ""
+    if atlas:
+        atlas_section = (f'<a href="https://github.com/caml07/OSF-Atlas"><img src="assets/osf-links.png" width="100%" alt="Timeline of confirmed connections between OSF episodes"></a>\n\n'
+                         f'`{len(atlas["episodes"])} episodes` · `{atlas["entities"]} entities` · `{len(atlas["connections"])} confirmed connections`')
+    stats = " | ".join([
+        f"**{snapshot['public_commits']}** commits",
+        f"**{snapshot['public_prs']}** pull requests",
+        f"**{snapshot['public_repos']}** repositories",
+        f"**{snapshot['forks']}** forks",
+        f"**{snapshot['stars']}** stars",
+    ])
+    activity = ["#### Recent commits", ""]
+    for commit in snapshot.get("recent_commits", [])[:5]:
+        activity.append(f"- [`{commit['sha']}`]({commit['url']}) · {markdown_text(commit['repo'])} · {markdown_text(commit['message'])}")
     if len(activity) == 2:
         activity.append("No public commits indexed.")
-    return (template.replace("{{FETCH}}", '<img src="camfetch.png" alt="CamLZen terminal profile with colored ASCII portrait" width="100%">\n\n<details>\n<summary>Plain text / ASCII</summary>\n\n' + render_fetch(snapshot, portrait) + "\n\n</details>")
-            .replace("{{ACTIVITY}}", "\n".join(activity))
-            .replace("{{UPDATED}}", snapshot["generated_at"])
-            .rstrip() + "\n")
+    if snapshot.get("recent_prs"):
+        activity.extend(["", "#### Recent pull requests", ""])
+        for pr in snapshot["recent_prs"][:4]:
+            activity.append(f"- [#{pr['number']}]({pr['url']}) · {markdown_text(pr['repo'])} · {markdown_text(pr['title'])} · `{pr['state']}`")
+    repo_lines = ["<details>", "<summary>All public repositories</summary>", ""]
+    for repo in sorted(snapshot.get("repos", []), key=lambda repo: (repo["fork"], repo["name"].lower())):
+        kind = "fork" if repo["fork"] else (repo["language"] or "repository")
+        repo_lines.append(f"- [{markdown_text(repo['name'])}]({repo['url']}) · `{markdown_text(kind)}`")
+    repo_lines.extend(["", "</details>"])
+    replacements = {
+        "WHOAMI": whoami,
+        "ATLAS": atlas_section,
+        "STATS": stats,
+        "CONTRIBUTIONS": render_calendar(snapshot.get("calendar", {})),
+        "ACTIVITY": "\n".join(activity),
+        "LANGUAGES": render_languages(snapshot.get("languages", {})),
+        "REPOSITORIES": "\n".join(repo_lines),
+        "UPDATED": snapshot["generated_at"],
+    }
+    for key, value in replacements.items():
+        template = template.replace("{{" + key + "}}", value)
+    return template.rstrip() + "\n"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate the public ASCII profile.")
+    parser = argparse.ArgumentParser(description="Generate the field-terminal profile.")
     parser.add_argument("--at", help="UTC ISO timestamp (preview/testing only)")
     parser.add_argument("--offline", action="store_true", help="Use saved public metrics")
     args = parser.parse_args()
@@ -179,12 +310,14 @@ def main():
     snapshot = json.loads(DATA.read_text()) if args.offline else fetch_snapshot(now)
     portrait = select_portrait(now)
     snapshot["portrait"] = portrait.name
-    readme = render_readme(snapshot, portrait)
     render_color(snapshot, portrait, ROOT / "camfetch.png")
-    README.write_text(readme, encoding="utf-8")
+    assets = ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    render_atlas(snapshot["atlas"], assets / "osf-links.png")
+    README.write_text(render_readme(snapshot, portrait), encoding="utf-8")
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Rendered {portrait.name} into README.md")
+    print(f"Rendered {portrait.name} and OSF atlas into README.md")
 
 
 if __name__ == "__main__":
