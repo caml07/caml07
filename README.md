@@ -1,69 +1,84 @@
 <!-- Terminal-style section layout inspired by https://github.com/Kartik281204/Profile-Template-3. -->
 <div align="center">
+<a href="https://www.youtube.com/watch?v=rEIwM4Vonp0"><img src="assets/header.jpg" width="100%" alt="Obscura Highrise: Revived, Obsidian Soundfields"></a>
 
 <h1>ようこそ、CamLZen.</h1>
 <sub>l i t t l e &nbsp; e n g i n e e r</sub>
-
 </div>
 
 ---
 
-## `caml07@github ~ $ whoami`
+### `caml07@github ~ $ whoami`
 
 <table>
 <tr>
-<td width="36%" align="center"><img src="camfetch.png" width="260" alt="Rotating colored ASCII portrait"></td>
-<td><pre>caml07@github
-
-role    : little engineer
+<td width="26%" align="center"><a href="https://asciiart.website/art/5591"><img src="assets/rei-ascii.png" width="140" alt="Rei Ayanami ASCII art by AnonyMaus"></a></td>
+<td valign="middle"><pre>role    : computer science student
 system  : Linux / Niri
 shell   : fish
 notes   : Obsidian
-study   : computer science</pre></td>
+focus   : open source / research</pre></td>
 </tr>
 </table>
 
 ---
 
-## `caml07@github ~ $ cat fieldnotes.md`
+### `caml07@github ~ $ cat fieldnotes.md`
 
-### [Obsidian Soundfields Atlas](https://github.com/caml07/OSF-Atlas)
+<a href="https://www.youtube.com/watch?v=oaExU0D1hB0"><img src="assets/osf-014.jpg" width="100%" alt="014 // The Veiled Monolith, Obsidian Soundfields"></a>
+<sub>014 // The Veiled Monolith · OBSIDIAN SOUNDFIELDS</sub>
 
-A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I collect the original lore, index episodes and entities, and review connections by hand.
+## [Obsidian Soundfields Atlas](https://github.com/caml07/OSF-Atlas)
 
-<a href="https://github.com/caml07/OSF-Atlas"><img src="assets/osf-links.png" width="100%" alt="Timeline of confirmed connections between OSF episodes"></a>
+<sub>01 / PERSONAL RESEARCH · PYTHON · OBSIDIAN</sub>
+
+A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I preserve the original lore, index episodes and entities, and review connections by hand.
 
 `125 episodes` · `125 entities` · `34 confirmed connections`
 
-[Browse the atlas](https://github.com/caml07/OSF-Atlas) · [How discovery works](https://github.com/caml07/OSF-Atlas#how-discovery-works)
+<details>
+<summary>Episode connection map</summary>
+
+<img src="assets/osf-links.png" width="100%" alt="Confirmed episode connections in OSF-Atlas">
+
+</details>
+
+[Enter the archive](https://github.com/caml07/OSF-Atlas) · [How discovery works](https://github.com/caml07/OSF-Atlas#how-discovery-works)
 
 ---
 
-## `caml07@github ~ $ ls ~/projects`
+### `caml07@github ~ $ ls ~/projects`
 
-### [WayVibes TUI](https://github.com/caml07/wayvibes-tui)
-
-<a href="https://github.com/caml07/wayvibes-tui#demo"><img src="assets/wayvibes-demo.png" width="100%" alt="WayVibes TUI, frame from the public project demo"></a>
-
-A Rust terminal interface for WayVibes. Browse soundpacks, inspect key mappings, and manage keyboard and audio devices.
-
-<sub>Rust · Ratatui · Crossterm</sub> &nbsp; [Demo](https://github.com/caml07/wayvibes-tui#demo)
-
-### [iNiR / Void Linux](https://github.com/snowarch/iNiR/pull/283)
-
-Added first-class Void Linux support to iNiR. The port covers XBPS, runit, Turnstile, the graphical session, and desktop service providers.
-
-`MERGED UPSTREAM` &nbsp; [PR #283](https://github.com/snowarch/iNiR/pull/283) · [My fork](https://github.com/caml07/iNiR)
+<table>
+<tr>
+<td width="35%" valign="middle"><a href="https://github.com/caml07/wayvibes-tui#demo"><img src="assets/wayvibes-demo.png" width="260" alt="WayVibes TUI public demo"></a></td>
+<td valign="middle">
+<b><a href="https://github.com/caml07/wayvibes-tui">WayVibes TUI</a></b><br>
+<sub>Rust · Ratatui · Crossterm</sub>
+<p>A native terminal interface for WayVibes. Browse soundpacks, inspect key mappings, and manage keyboard and audio devices.</p>
+<a href="https://github.com/caml07/wayvibes-tui#demo">Demo</a>
+</td>
+</tr>
+<tr>
+<td width="35%" valign="middle"><a href="https://github.com/snowarch/iNiR"><img src="assets/inir-desktop.jpg" width="260" alt="iNiR desktop, upstream project screenshot"></a></td>
+<td valign="middle">
+<b><a href="https://github.com/snowarch/iNiR/pull/283">iNiR / Void Linux</a></b><br>
+<sub>Open source · QML · Linux</sub>
+<p>Added first-class Void Linux support: XBPS, runit, Turnstile, session management, and desktop service providers.</p>
+<code>MERGED UPSTREAM</code> · <a href="https://github.com/snowarch/iNiR/pull/283">PR #283</a>
+</td>
+</tr>
+</table>
 
 ---
 
-## `caml07@github ~ $ ls ~/academics`
+### `caml07@github ~ $ ls ~/academics`
 
-| Project | What it does |
+| Project | Description |
 | :--- | :--- |
-| [**FixIt**](https://github.com/caml07/FixIt) | IT help desk with tickets, chat, roles, and an AWS ECS deployment. |
-| [**Hand-D**](https://github.com/Abyss-Jc/Hand-D) | Virtual whiteboard controlled by hand gestures using computer vision. |
-| [**Turin**](https://github.com/caml07/Turin) | Turing machine simulator with a web interface and a CLI. |
+| [FixIt](https://github.com/caml07/FixIt) | IT help desk · tickets, chat, roles, AWS ECS |
+| [Hand-D](https://github.com/Abyss-Jc/Hand-D) | Gesture-controlled virtual whiteboard |
+| [Turin](https://github.com/caml07/Turin) | Turing machine simulator · web + CLI |
 
 <details>
 <summary>Project previews</summary>
@@ -75,7 +90,7 @@ Added first-class Void Linux support to iNiR. The port covers XBPS, runit, Turns
 
 ---
 
-## `caml07@github ~ $ git activity`
+### `caml07@github ~ $ git activity`
 
 **355** commits | **10** pull requests | **12** repositories | **4** forks | **6** stars
 
@@ -140,14 +155,12 @@ Rust           #                      3.9%
 
 ---
 
-## `caml07@github ~ $ cat listening.txt`
+### `caml07@github ~ $ now-playing`
 
-Obsidian Soundfields · field notes · violin
-
-<sub>ASCII portraits rotate every 6h. GitHub data refreshed 2026-12-12 UTC.</sub>
+**[Obsidian Soundfields](https://www.youtube.com/@OBSIDIANSOUNDFIELDS)**<br>
+<sub>Ambient listening / field research</sub>
 
 <div align="center">
-
-<sub>まだ探索中。</sub>
-
+<sub>まだ探索中。</sub><br>
+<sub>GitHub data refreshed 2026-12-12 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
 </div>

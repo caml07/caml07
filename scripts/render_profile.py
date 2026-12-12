@@ -15,11 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 TEMPLATE = ROOT / "README.template.md"
 DATA = ROOT / "data" / "profile-data.json"
-PORTRAITS = ROOT / "portraits"
 LOGIN = "caml07"
 PROFILE_REPO = f"{LOGIN}/{LOGIN}"
-WIDTH, HEIGHT = 44, 22
-REFRESH_SECONDS = 6 * 60 * 60
 
 
 def run_gh(*args):
@@ -134,43 +131,8 @@ def fetch_snapshot(now):
     }
 
 
-def select_portrait(now, paths=None):
-    paths = list(PORTRAITS.glob("*.txt")) if paths is None else list(paths)
-    if not paths:
-        raise ValueError("No ASCII portraits found")
-    paths.sort(key=lambda path: (path.stem.split("-")[1], path.name))
-    index = int(now.timestamp()) // REFRESH_SECONDS % len(paths)
-    return paths[index]
-
-
 def markdown_text(text):
     return "".join("\\" + c if c in r"\`*_{}[]<>|&" else c for c in str(text))
-
-
-def portrait_rows(portrait):
-    rows = portrait.read_text(encoding="ascii").splitlines()
-    if len(rows) != HEIGHT or any(len(line) > WIDTH for line in rows):
-        raise ValueError(f"Invalid portrait size: {portrait.name}")
-    return [row.ljust(WIDTH) for row in rows]
-
-
-def render_color(snapshot, portrait, output):
-    rows = portrait_rows(portrait)
-    rgb_rows = portrait.with_suffix(".rgb").read_text(encoding="ascii").splitlines()
-    if len(rgb_rows) != HEIGHT or any(len(row) != WIDTH * 6 for row in rgb_rows):
-        raise ValueError(f"Invalid portrait colors: {portrait.name}")
-    font = ImageFont.truetype("DejaVuSansMono.ttf", 16)
-    cell, line_height, padding = 10, 19, 18
-    image = Image.new("RGB", (padding * 2 + cell * WIDTH, padding * 2 + line_height * HEIGHT), "#171b19")
-    draw = ImageDraw.Draw(image)
-    for y, row in enumerate(rows):
-        for x, glyph in enumerate(row):
-            if glyph == " ":
-                continue
-            raw = rgb_rows[y][x * 6:x * 6 + 6]
-            rgb = tuple(round(int(raw[i:i + 2], 16) * 0.79 + 48) for i in (0, 2, 4))
-            draw.text((padding + x * cell, padding + y * line_height), glyph, font=font, fill=rgb)
-    image.save(output, optimize=True)
 
 
 def render_atlas(atlas, output):
@@ -243,25 +205,14 @@ def render_languages(languages):
     return "#### Languages\n\n```text\n" + "\n".join(rows) + "\n```\n<sub>Language bytes in original public repositories; forks excluded.</sub>"
 
 
-def render_readme(snapshot, portrait):
+def render_readme(snapshot):
     template = TEMPLATE.read_text(encoding="utf-8")
-    whoami = """<table>
-<tr>
-<td width="36%" align="center"><img src="camfetch.png" width="260" alt="Rotating colored ASCII portrait"></td>
-<td><pre>caml07@github
-
-role    : little engineer
-system  : Linux / Niri
-shell   : fish
-notes   : Obsidian
-study   : computer science</pre></td>
-</tr>
-</table>"""
     atlas = snapshot.get("atlas", {})
     atlas_section = ""
     if atlas:
-        atlas_section = (f'<a href="https://github.com/caml07/OSF-Atlas"><img src="assets/osf-links.png" width="100%" alt="Timeline of confirmed connections between OSF episodes"></a>\n\n'
-                         f'`{len(atlas["episodes"])} episodes` · `{atlas["entities"]} entities` · `{len(atlas["connections"])} confirmed connections`')
+        atlas_section = (f'`{len(atlas["episodes"])} episodes` · `{atlas["entities"]} entities` · `{len(atlas["connections"])} confirmed connections`\n\n'
+                         '<details>\n<summary>Episode connection map</summary>\n\n'
+                         '<img src="assets/osf-links.png" width="100%" alt="Confirmed episode connections in OSF-Atlas">\n\n</details>')
     stats = " | ".join([
         f"**{snapshot['public_commits']}** commits",
         f"**{snapshot['public_prs']}** pull requests",
@@ -284,7 +235,6 @@ study   : computer science</pre></td>
         repo_lines.append(f"- [{markdown_text(repo['name'])}]({repo['url']}) · `{markdown_text(kind)}`")
     repo_lines.extend(["", "</details>"])
     replacements = {
-        "WHOAMI": whoami,
         "ATLAS": atlas_section,
         "STATS": stats,
         "CONTRIBUTIONS": render_calendar(snapshot.get("calendar", {})),
@@ -308,16 +258,14 @@ def main():
         parser.error("--at must include a UTC offset")
     now = now.astimezone(dt.timezone.utc)
     snapshot = json.loads(DATA.read_text()) if args.offline else fetch_snapshot(now)
-    portrait = select_portrait(now)
-    snapshot["portrait"] = portrait.name
-    render_color(snapshot, portrait, ROOT / "camfetch.png")
+    snapshot.pop("portrait", None)
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     render_atlas(snapshot["atlas"], assets / "osf-links.png")
-    README.write_text(render_readme(snapshot, portrait), encoding="utf-8")
+    README.write_text(render_readme(snapshot), encoding="utf-8")
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Rendered {portrait.name} and OSF atlas into README.md")
+    print("Refreshed GitHub metrics and OSF Atlas in README.md")
 
 
 if __name__ == "__main__":
