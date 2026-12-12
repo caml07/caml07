@@ -87,7 +87,7 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 
 {{STATS}}
 
-<sub>Indexed public commits and PRs; profile repository excluded.</sub>
+<sub>Indexed public commits and pull requests; profile repository excluded. Forks are owned fork repositories.</sub>
 
 {{CONTRIBUTIONS}}
 

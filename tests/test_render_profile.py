@@ -16,7 +16,7 @@ class ProfileRenderTests(unittest.TestCase):
     def setUp(self):
         self.now = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)
         self.snapshot = {
-            "public_commits": 355, "public_prs": 10, "public_repos": 12,
+            "public_commits": 355, "public_prs": 10, "merged_prs": 7, "public_repos": 12,
             "forks": 4, "stars": 6, "generated_at": "2026-12-11",
             "recent_commits": [{"sha": "6af183c", "url": "https://github.com/caml07/FixIt/commit/6af183c",
                                 "repo": "FixIt", "message": "docs: AWS cleanup"}],
@@ -47,6 +47,8 @@ class ProfileRenderTests(unittest.TestCase):
         for name in ("header.jpg", "rei-ascii.png", "osf-014.jpg", "inir-desktop.jpg"):
             self.assertIn("assets/" + name, result)
         self.assertIn("assets/osf-links.png", result)
+        self.assertIn("assets/github-stats.png", result)
+        self.assertIn("7 merged prs", result)
         self.assertIn("assets/wayvibes-demo.png", result)
         self.assertLess(result.index("Obsidian Soundfields Atlas"), result.index("WayVibes TUI"))
         self.assertLess(result.index("WayVibes TUI"), result.index("ls ~/academics"))
@@ -63,6 +65,20 @@ class ProfileRenderTests(unittest.TestCase):
             self.assertNotEqual(a.read_bytes(), b.read_bytes())
             with Image.open(a) as image:
                 self.assertEqual(image.size, (960, 270))
+
+    def test_stats_card_uses_metrics_and_calendar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = pathlib.Path(tmp) / "a.png"
+            b = pathlib.Path(tmp) / "b.png"
+            c = pathlib.Path(tmp) / "c.png"
+            mod.render_stats(self.snapshot, a)
+            mod.render_stats({**self.snapshot, "merged_prs": 8}, b)
+            mod.render_stats({**self.snapshot, "calendar": {}}, c)
+            self.assertNotEqual(a.read_bytes(), b.read_bytes())
+            self.assertNotEqual(a.read_bytes(), c.read_bytes())
+            with Image.open(a) as image:
+                self.assertEqual(image.size, (960, 324))
+                image.verify()
 
     def test_calendar_is_anchored_to_sunday(self):
         chart = mod.render_calendar(self.snapshot["calendar"])

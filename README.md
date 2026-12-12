@@ -92,9 +92,14 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 
 ### `caml07@github ~ $ git activity`
 
-**355** commits | **10** pull requests | **12** repositories | **4** forks | **6** stars
+<a href="https://github.com/caml07?tab=overview"><img src="assets/github-stats.png" width="100%" alt="GitHub stats: 355 commits, 10 pull requests, 7 merged prs, 12 repositories, 4 owned forks, 6 stars earned. Public contribution history."></a>
 
-<sub>Indexed public commits and PRs; profile repository excluded.</sub>
+<sub>Indexed public commits and pull requests; profile repository excluded. Forks are owned fork repositories.</sub>
+
+<details>
+<summary>Contribution history and counts (text)</summary>
+
+**355** commits | **10** pull requests | **7** merged prs | **12** repositories | **4** owned forks | **6** stars earned
 
 #### Contribution history
 
@@ -108,6 +113,8 @@ Thu  ···············░·░░░············░··
 Sat  ··············░·░··░····················░▒···░·░··▒░·
 ```
 <sub>Public profile calendar · low ·░▒▓█ high</sub>
+
+</details>
 
 #### Recent commits
 

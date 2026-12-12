@@ -84,6 +84,7 @@ def fetch_snapshot(now):
              if repo.get("private") is False and repo["full_name"] != PROFILE_REPO]
     commits = public_search("commits", f"author:{LOGIN}", limit=7, sort="committer-date")
     prs = public_search("issues", f"author:{LOGIN} is:pr", limit=4, sort="updated")
+    merged = public_search("issues", f"author:{LOGIN} is:pr is:merged")
     recent = []
     for item in commits["items"]:
         repo = item["repository"]
@@ -120,6 +121,7 @@ def fetch_snapshot(now):
         "stars": sum(repo["stargazers_count"] for repo in repos),
         "public_commits": commits["total_count"],
         "public_prs": prs["total_count"],
+        "merged_prs": merged["total_count"],
         "recent_commits": recent,
         "recent_prs": recent_prs,
         "calendar": calendar,
@@ -171,6 +173,80 @@ def render_atlas(atlas, output):
     image.save(output, optimize=True)
 
 
+def stats_metrics(snapshot):
+    return [
+        ("public_commits", "Commits"),
+        ("public_prs", "Pull requests"),
+        ("merged_prs", "Merged PRs"),
+        ("public_repos", "Repositories"),
+        ("forks", "Owned forks"),
+        ("stars", "Stars earned"),
+    ]
+
+
+def render_stats(snapshot, output):
+    """Render the public profile metrics and contribution intensity as one PNG."""
+    bg, fg, muted = "#171b19", "#d9e1ce", "#93a18d"
+    colors = ("#303b34", "#3f5c46", "#597957", "#88a575", "#c1d5a2")
+    image = Image.new("RGB", (960, 324), bg)
+    draw = ImageDraw.Draw(image)
+    title = ImageFont.truetype("DejaVuSansMono.ttf", 21)
+    number = ImageFont.truetype("DejaVuSansMono-Bold.ttf", 30)
+    label = ImageFont.truetype("DejaVuSansMono.ttf", 14)
+    small = ImageFont.truetype("DejaVuSansMono.ttf", 11)
+    draw.text((28, 21), "GITHUB STATS", font=title, fill=fg)
+    draw.text((932, 28), "caml07 / public", font=label, fill=muted, anchor="ra")
+
+    metrics = stats_metrics(snapshot)
+    for i, (key, name) in enumerate(metrics):
+        x = 28 + i * 151
+        value = snapshot.get(key)
+        draw.text((x, 65), f"{value:,}" if value is not None else "—",
+                  font=number, fill=fg)
+        draw.text((x, 104), name, font=label, fill=muted)
+    draw.line((28, 136, 932, 136), fill="#354139")
+
+    draw.text((28, 149), "CONTRIBUTION HISTORY", font=label, fill=fg)
+    raw = snapshot.get("calendar", {})
+    dates = {dt.date.fromisoformat(day): max(0, min(4, level))
+             for day, level in raw.items()}
+    if dates:
+        end = max(dates)
+        start = max(min(dates), end - dt.timedelta(days=370))
+        start -= dt.timedelta(days=(start.weekday() + 1) % 7)
+        weeks = (end - start).days // 7 + 1
+        step = min(16, 846 // max(weeks, 1))
+        cell = step - 3
+        x0, y0 = 76, 189
+        previous_month = None
+        for week in range(weeks):
+            week_start = start + dt.timedelta(days=week * 7)
+            x = x0 + week * step
+            if week_start.month != previous_month:
+                if week == 0 or week < weeks - 1:
+                    draw.text((x, 175), week_start.strftime("%b"), font=small, fill=muted)
+                previous_month = week_start.month
+            for row in range(7):
+                day = week_start + dt.timedelta(days=row)
+                if day not in dates:
+                    continue
+                y = y0 + row * 14
+                draw.rounded_rectangle((x, y, x + cell - 1, y + 10),
+                                       radius=2, fill=colors[dates[day]])
+        for row, day in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+            draw.text((28, y0 + row * 14), day, font=small, fill=muted)
+        draw.text((28, 297), f"{min(dates):%b %Y} — {end:%b %Y}", font=small, fill=muted)
+        draw.text((754, 297), "Less", font=small, fill=muted)
+        for i, color in enumerate(colors):
+            x = 793 + i * 16
+            draw.rounded_rectangle((x, 297, x + 11, 308), radius=2, fill=color)
+        draw.text((932, 297), "More", font=small, fill=muted, anchor="ra")
+    else:
+        draw.text((28, 196), "Public contribution calendar unavailable.",
+                  font=label, fill=muted)
+    image.save(output, optimize=True)
+
+
 def render_calendar(days):
     if not days:
         return "[View contribution history on GitHub](https://github.com/caml07?tab=overview)"
@@ -213,13 +289,25 @@ def render_readme(snapshot):
         atlas_section = (f'`{len(atlas["episodes"])} episodes` · `{atlas["entities"]} entities` · `{len(atlas["connections"])} confirmed connections`\n\n'
                          '<details>\n<summary>Episode connection map</summary>\n\n'
                          '<img src="assets/osf-links.png" width="100%" alt="Confirmed episode connections in OSF-Atlas">\n\n</details>')
-    stats = " | ".join([
-        f"**{snapshot['public_commits']}** commits",
-        f"**{snapshot['public_prs']}** pull requests",
-        f"**{snapshot['public_repos']}** repositories",
-        f"**{snapshot['forks']}** forks",
-        f"**{snapshot['stars']}** stars",
-    ])
+    stats = " | ".join(
+        f"**{snapshot[key]}** {name.lower()}"
+        for key, name in stats_metrics(snapshot)
+        if key in snapshot
+    )
+    stats_alt = ", ".join(
+        f"{snapshot[key]} {name.lower()}"
+        for key, name in stats_metrics(snapshot)
+        if key in snapshot
+    )
+    stats_image = (
+        f'<a href="https://github.com/{LOGIN}?tab=overview">'
+        f'<img src="assets/github-stats.png" width="100%" alt="GitHub stats: {stats_alt}. Public contribution history."></a>'
+    )
+    stats_detail = (
+        '<details>\n<summary>Contribution history and counts (text)</summary>\n\n'
+        + stats + "\n\n" + render_calendar(snapshot.get("calendar", {}))
+        + "\n\n</details>"
+    )
     activity = ["#### Recent commits", ""]
     for commit in snapshot.get("recent_commits", [])[:5]:
         activity.append(f"- [`{commit['sha']}`]({commit['url']}) · {markdown_text(commit['repo'])} · {markdown_text(commit['message'])}")
@@ -236,8 +324,8 @@ def render_readme(snapshot):
     repo_lines.extend(["", "</details>"])
     replacements = {
         "ATLAS": atlas_section,
-        "STATS": stats,
-        "CONTRIBUTIONS": render_calendar(snapshot.get("calendar", {})),
+        "STATS": stats_image,
+        "CONTRIBUTIONS": stats_detail,
         "ACTIVITY": "\n".join(activity),
         "LANGUAGES": render_languages(snapshot.get("languages", {})),
         "REPOSITORIES": "\n".join(repo_lines),
@@ -262,6 +350,7 @@ def main():
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     render_atlas(snapshot["atlas"], assets / "osf-links.png")
+    render_stats(snapshot, assets / "github-stats.png")
     README.write_text(render_readme(snapshot), encoding="utf-8")
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
