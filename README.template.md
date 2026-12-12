@@ -15,7 +15,7 @@
 <td width="16%" align="center"><a href="https://asciiart.website/art/5591"><img src="assets/rei-ascii.png" width="100" alt="Rei Ayanami ASCII art by AnonyMaus"></a></td>
 <td width="34%" valign="middle"><pre>role    : computer science student
 system  : CachyOS + Void Linux
-wm      : Niri
+rice    : iNiR
 shell   : fish
 notes   : Obsidian
 focus   : open source / research</pre></td>
@@ -78,12 +78,28 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 <details>
 <summary>Project previews</summary>
 
-<a href="https://github.com/caml07/FixIt"><img src="https://raw.githubusercontent.com/caml07/FixIt/main/.impeccable/review/desktop.png" width="32%" alt="FixIt desktop interface"></a>
-<a href="https://github.com/Abyss-Jc/Hand-D/tree/feature/hand-d-v2-modernization"><img src="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-whiteboard.png" width="32%" alt="Hand-D v2 whiteboard with mouse-drawn sample strokes"></a>
-<a href="https://github.com/caml07/Turin/tree/feat/ux-final-polish"><img src="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-workbench-2026-12.png" width="32%" alt="Turin workbench running binary increment"></a>
-
-<a href="https://github.com/Abyss-Jc/Hand-D/tree/feature/hand-d-v2-modernization"><img src="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-studio.png" width="49%" alt="Hand-D v2 Studio"></a>
-<a href="https://github.com/caml07/Turin/tree/feat/ux-final-polish"><img src="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-settings-2026-12.png" width="49%" alt="Turin workbench configuration"></a>
+<table>
+<tr>
+<th>Project</th>
+<th>Main view</th>
+<th>Additional view</th>
+</tr>
+<tr>
+<td width="18%"><b><a href="https://github.com/caml07/FixIt">FixIt</a></b></td>
+<td width="41%" align="center"><a href="https://raw.githubusercontent.com/caml07/FixIt/main/.impeccable/review/desktop.png"><img src="https://raw.githubusercontent.com/caml07/FixIt/main/.impeccable/review/desktop.png" width="100%" alt="FixIt desktop interface"></a><br><sub>Desktop interface</sub></td>
+<td width="41%" align="center">&mdash;</td>
+</tr>
+<tr>
+<td><b><a href="https://github.com/Abyss-Jc/Hand-D/tree/feature/hand-d-v2-modernization">Hand-D v2</a></b></td>
+<td align="center"><a href="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-whiteboard.png"><img src="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-whiteboard.png" width="100%" alt="Hand-D v2 whiteboard with mouse-drawn sample strokes"></a><br><sub>Whiteboard</sub></td>
+<td align="center"><a href="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-studio.png"><img src="https://raw.githubusercontent.com/Abyss-Jc/Hand-D/3bd63540099ea990d98985c9718ce910ebdc6f0e/docs/previews/handd-v2-studio.png" width="100%" alt="Hand-D v2 Studio"></a><br><sub>Studio</sub></td>
+</tr>
+<tr>
+<td><b><a href="https://github.com/caml07/Turin/tree/feat/ux-final-polish">Turin</a></b></td>
+<td align="center"><a href="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-workbench-2026-12.png"><img src="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-workbench-2026-12.png" width="100%" alt="Turin workbench running binary increment"></a><br><sub>Workbench</sub></td>
+<td align="center"><a href="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-settings-2026-12.png"><img src="https://raw.githubusercontent.com/caml07/Turin/1c251da32651102573fd048f9e5597c573d96754/docs/previews/turin-settings-2026-12.png" width="100%" alt="Turin workbench configuration"></a><br><sub>Settings</sub></td>
+</tr>
+</table>
 
 <sub>Hand-D v2: browser preview, camera disabled. Turin: live workbench.</sub>
 
