@@ -15,7 +15,7 @@
 <td width="16%" align="center"><a href="https://asciiart.website/art/5591"><img src="assets/rei-ascii.png" width="100" alt="Rei Ayanami ASCII art by AnonyMaus"></a></td>
 <td width="34%" valign="middle"><pre>role    : computer science student
 system  : CachyOS + Void Linux
-wm      : Niri
+rice    : iNiR
 shell   : fish
 notes   : Obsidian
 focus   : open source / research</pre></td>
