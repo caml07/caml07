@@ -1,262 +1,41 @@
 {
-  "active_repo": {
-    "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
-    "fork": false,
-    "language": "TypeScript",
-    "name": "FixIt",
-    "pushed_at": "2026-12-09T23:09:38Z",
-    "stars": 1,
-    "url": "https://github.com/caml07/FixIt"
-  },
-  "contributions": 501,
-  "generated_at": "2026-12-11",
-  "languages": {
-    "AIDL": 170,
-    "Awk": 5891,
-    "Batchfile": 17285,
-    "CSS": 136693,
-    "Dockerfile": 6020,
-    "GLSL": 59829,
-    "Go": 105216,
-    "HTML": 248434,
-    "Java": 2717,
-    "JavaScript": 1575428,
-    "Kotlin": 3650384,
-    "Makefile": 3383,
-    "Mermaid": 21756,
-    "Nix": 14554,
-    "PLpgSQL": 10972,
-    "PowerShell": 960,
-    "Python": 1134673,
-    "QML": 16633059,
-    "Rust": 149003,
-    "Shell": 1793503,
-    "TLA": 30612,
-    "TypeScript": 4775169
-  },
-  "latest_commit": {
-    "date": "2026-12-09T17:09:37.000-06:00",
-    "message": "docs(cloud): record authorized residual AWS cleanup",
-    "repo": "FixIt",
-    "sha": "6af183c",
-    "url": "https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4"
-  },
+  "forks": 4,
+  "generated_at": "2026-12-12",
   "login": "caml07",
-  "moss_weeks": [
-    24,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    6,
-    12,
-    10,
-    4,
-    14,
-    45,
-    3,
-    0,
-    29,
-    0,
-    0,
-    0,
-    0,
-    1,
-    2,
-    0,
-    0,
-    0,
-    0,
-    2,
-    9,
-    0,
-    3,
-    2,
-    37,
-    2,
-    14,
-    27,
-    39,
-    3,
-    2,
-    0,
-    4,
-    0,
-    4,
-    21,
-    30,
-    114,
-    20,
-    2
-  ],
+  "portrait": "blue-05-eva-098.txt",
+  "public_commits": 355,
+  "public_prs": 10,
   "public_repos": 12,
   "recent_commits": [
     {
-      "date": "2026-12-09T17:09:37.000-06:00",
       "message": "docs(cloud): record authorized residual AWS cleanup",
       "repo": "FixIt",
       "sha": "6af183c",
       "url": "https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4"
     },
     {
-      "date": "2026-12-09T16:59:58.000-06:00",
       "message": "docs(cloud): record verified scheduled teardown and retained resources",
       "repo": "FixIt",
       "sha": "bc3e457",
       "url": "https://github.com/caml07/FixIt/commit/bc3e457338987a53023b539d3b5a111274290b4b"
     },
     {
-      "date": "2026-12-05T16:49:32.000-06:00",
       "message": "chore: actualizar CamSkills y reconciliar forks de Impeccable",
       "repo": "camskills",
       "sha": "926366b",
       "url": "https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4"
     },
     {
-      "date": "2026-12-03T00:06:48.000-06:00",
       "message": "docs: consolidar runbook, arquitectura web y cloud para entrega final",
       "repo": "FixIt",
       "sha": "a8841e5",
       "url": "https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575"
     },
     {
-      "date": "2026-12-02T22:53:06.000-06:00",
       "message": "docs(cloud): consolidar evidencia final, costos, arquitectura y entrega",
       "repo": "FixIt",
       "sha": "b2b9ac2",
       "url": "https://github.com/caml07/FixIt/commit/b2b9ac2b99f294de7e8b8a5c9af9008fb75857ea"
-    },
-    {
-      "date": "2026-12-02T22:52:56.000-06:00",
-      "message": "feat(cloud): registrar runtime Fargate, t\u00fanel HTTPS, migraci\u00f3n y recuperaci\u00f3n",
-      "repo": "FixIt",
-      "sha": "3f6145a",
-      "url": "https://github.com/caml07/FixIt/commit/3f6145af66b776ff14d1cc46fde4ee3ab1f995b8"
-    },
-    {
-      "date": "2026-12-02T22:52:17.000-06:00",
-      "message": "merge: integrar contrato 0.7.0 y administraci\u00f3n de roles para demo cloud",
-      "repo": "FixIt",
-      "sha": "da560cc",
-      "url": "https://github.com/caml07/FixIt/commit/da560ccfda2ab9499ef0bb56fd790b27a42c6e52"
-    }
-  ],
-  "repos": [
-    {
-      "description": "Proyecto academico de Web Development II y Cloud Computing: mesa de ayuda y tickets IT",
-      "fork": false,
-      "language": "TypeScript",
-      "name": "FixIt",
-      "pushed_at": "2026-12-09T23:09:38Z",
-      "stars": 1,
-      "url": "https://github.com/caml07/FixIt"
-    },
-    {
-      "description": "skills de opencode que encuentro util para mobile, cosas de toda la vida etc. En general, las que utilize durante la pasantia y ahora en mi flujo de desarrollo diario",
-      "fork": false,
-      "language": "JavaScript",
-      "name": "camskills",
-      "pushed_at": "2026-12-05T22:49:34Z",
-      "stars": 2,
-      "url": "https://github.com/caml07/camskills"
-    },
-    {
-      "description": "Simulador de maquinas de Turing para Theory of Computation (web + CLI)",
-      "fork": false,
-      "language": "Python",
-      "name": "Turin",
-      "pushed_at": "2026-12-04T02:15:36Z",
-      "stars": 1,
-      "url": "https://github.com/caml07/Turin"
-    },
-    {
-      "description": "public repository.",
-      "fork": true,
-      "language": "",
-      "name": "Suwayomi-WebUI",
-      "pushed_at": "2026-11-26T05:32:10Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/Suwayomi-WebUI"
-    },
-    {
-      "description": "public repository.",
-      "fork": false,
-      "language": "HTML",
-      "name": "university-adoptions",
-      "pushed_at": "2026-11-25T17:43:24Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/university-adoptions"
-    },
-    {
-      "description": "Biblioteca descentralizada en Solana: pr\u00e9stamos de libros con Rust, Anchor y React",
-      "fork": false,
-      "language": "TypeScript",
-      "name": "solana-library",
-      "pushed_at": "2026-11-23T04:35:43Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/solana-library"
-    },
-    {
-      "description": "Free and open source manga reader for Android",
-      "fork": true,
-      "language": "",
-      "name": "mihon",
-      "pushed_at": "2026-11-22T08:35:15Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/mihon"
-    },
-    {
-      "description": "A Niri shell illogical-impulse based - with some modifications..",
-      "fork": true,
-      "language": "QML",
-      "name": "iNiR",
-      "pushed_at": "2026-11-03T02:11:22Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/iNiR"
-    },
-    {
-      "description": "An evidence-first archive of Obsidian Soundfields: transcripts, entities, locations and human-reviewed connections.",
-      "fork": false,
-      "language": "Python",
-      "name": "OSF-Atlas",
-      "pushed_at": "2026-09-27T16:15:32Z",
-      "stars": 1,
-      "url": "https://github.com/caml07/OSF-Atlas"
-    },
-    {
-      "description": "Una calculadora hecha con flask",
-      "fork": false,
-      "language": "Python",
-      "name": "calc-slang-for-calculator-",
-      "pushed_at": "2026-09-21T04:16:29Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/calc-slang-for-calculator-"
-    },
-    {
-      "description": "A native Linux terminal interface for WayVibes, built with Rust, Ratatui and Crossterm.",
-      "fork": false,
-      "language": "Rust",
-      "name": "wayvibes-tui",
-      "pushed_at": "2026-08-26T06:03:02Z",
-      "stars": 1,
-      "url": "https://github.com/caml07/wayvibes-tui"
-    },
-    {
-      "description": "A spicetify extension that lets a cat jam in sync with the beat of your music. UPDATED",
-      "fork": true,
-      "language": "TypeScript",
-      "name": "spicetify-cat-jam-synced",
-      "pushed_at": "2026-08-25T21:13:28Z",
-      "stars": 0,
-      "url": "https://github.com/caml07/spicetify-cat-jam-synced"
     }
   ],
   "stars": 6

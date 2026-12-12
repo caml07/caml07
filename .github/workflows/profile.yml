@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "README.template.md"
+      - "portraits/**"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/profile.yml"
@@ -15,42 +16,37 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-
+      - name: Install renderer dependencies
+        run: |
+          python -m pip install Pillow==12.1.1
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core
       - name: Test profile generator
         run: python -m unittest discover -s tests -v
-
-      - name: Refresh living profile
+      - name: Refresh profile
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/render_profile.py
-
-      - name: Validate generated SVG widgets
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          for path in Path("widgets").glob("*.svg"):
-              ET.parse(path)
-              print(f"valid: {path}")
-          PY
-
       - name: Commit changed profile
         run: |
-          if git diff --quiet -- README.md data/profile-data.json widgets/; then
+          if git diff --quiet -- README.md data/profile-data.json camfetch.png; then
             echo "profile already current"
             exit 0
           fi
           git config user.name "cam-07-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md data/profile-data.json widgets/
+          git add README.md data/profile-data.json camfetch.png
           git commit -m "chore: refresh CAM 07 [skip ci]"
           git push
