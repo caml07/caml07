@@ -19,7 +19,7 @@ rice    : iNiR
 shell   : fish
 notes   : Obsidian
 focus   : open source / research</pre></td>
-<td width="50%" valign="middle"><a href="https://github.com/caml07?tab=overview"><img src="assets/github-stats.png" width="100%" alt="GitHub stats: 355 commits, 10 pull requests, 7 merged prs, 12 repositories, 4 owned forks, 6 stars earned. Public contribution history."></a></td>
+<td width="50%" valign="middle"><a href="https://github.com/caml07?tab=overview"><img src="assets/github-stats.png" width="100%" alt="GitHub stats: 392 commits, 10 pull requests, 7 merged prs, 13 repositories, 5 owned forks, 6 stars earned. Public contribution history."></a></td>
 </tr>
 </table>
 
@@ -121,18 +121,18 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 <details>
 <summary>Contribution history and counts (text)</summary>
 
-**355** commits | **10** pull requests | **7** merged prs | **12** repositories | **4** owned forks | **6** stars earned
+**392** commits | **10** pull requests | **7** merged prs | **13** repositories | **5** owned forks | **6** stars earned
 
 #### Contribution history
 
 ```text
-Sun  ··············░···········░······░·░····▒▒······░▒█░·
+Sun  ··············░···········░······░·░····▒▒······░▒█░░
      ·············░░··▒··░·····░·····░··░··░···░···░░░░░·
 Tue  ············░·░··░··▒·············░·▓░░··░····░░░░··
      ············░···░░··················░·░░·······░░░░░
 Thu  ··············░·░░░············░···░····░·░······▓░·
      ················░······························░░░·░
-Sat  ·············░·░··░····················░▒···░·░··▒░·
+Sat  ·············░·░··░····················░▒···░·░··▒░▓
 ```
 <sub>Public profile calendar · low ·░▒▓█ high</sub>
 
@@ -140,11 +140,11 @@ Sat  ·············░·░··░·················
 
 #### Recent commits
 
-- [`6af183c`](https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4) · FixIt · docs(cloud): record authorized residual AWS cleanup
-- [`bc3e457`](https://github.com/caml07/FixIt/commit/bc3e457338987a53023b539d3b5a111274290b4b) · FixIt · docs(cloud): record verified scheduled teardown and retained resources
-- [`926366b`](https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4) · camskills · chore: actualizar CamSkills y reconciliar forks de Impeccable
-- [`a8841e5`](https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575) · FixIt · docs: consolidar runbook, arquitectura web y cloud para entrega final
-- [`b2b9ac2`](https://github.com/caml07/FixIt/commit/b2b9ac2b99f294de7e8b8a5c9af9008fb75857ea) · FixIt · docs(cloud): consolidar evidencia final, costos, arquitectura y entrega
+- [`13f91cc`](https://github.com/caml07/camskills/commit/13f91cc10cfbbbc8a32356e9a1b108e2d791ad4c) · camskills · docs(upstream): record December sync and curated integrations
+- [`9c1b100`](https://github.com/caml07/camskills/commit/9c1b1000d80807238209b8daad8993d87ffc382f) · camskills · docs(codex): document portable Ponytail invocation
+- [`3af6c56`](https://github.com/caml07/camskills/commit/3af6c56feb471ef987ddee51fe20f9a90f2afea0) · camskills · docs(install): document standalone Ponytail installation
+- [`372d33c`](https://github.com/caml07/camskills/commit/372d33c61c801131850a1098e3c0ffe70a293646) · camskills · docs(catalog): describe Ponytail collection
+- [`18655d9`](https://github.com/caml07/camskills/commit/18655d92dcef36c48f0e686b123223f70deb9db6) · camskills · docs(ai-native-workflow): use Ponytail across agents
 
 #### Recent pull requests
 
@@ -156,11 +156,11 @@ Sat  ·············░·░··░·················
 #### Languages
 
 ```text
-TypeScript     ########              39.5%
-JavaScript     ######                32.2%
-Python         ##                     9.3%
-HTML           #                      6.5%
-Rust           #                      3.9%
+JavaScript     ########              42.0%
+TypeScript     #######               35.3%
+Python         #                      6.9%
+HTML           #                      4.7%
+Rust           #                      2.9%
 ```
 <sub>Language bytes in original public repositories; forks excluded.</sub>
 
@@ -179,6 +179,7 @@ Rust           #                      3.9%
 - [mihon](https://github.com/caml07/mihon) · `fork`
 - [spicetify-cat-jam-synced](https://github.com/caml07/spicetify-cat-jam-synced) · `fork`
 - [Suwayomi-WebUI](https://github.com/caml07/Suwayomi-WebUI) · `fork`
+- [takt-op-offline-server](https://github.com/caml07/takt-op-offline-server) · `fork`
 
 </details>
 

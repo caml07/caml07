@@ -631,75 +631,76 @@
     "2026-12-09": 1,
     "2026-12-10": 0,
     "2026-12-11": 1,
-    "2026-12-12": 0,
-    "2026-12-13": 0
+    "2026-12-12": 3,
+    "2026-12-13": 1
   },
-  "forks": 4,
+  "forks": 5,
   "generated_at": "2026-12-13",
   "languages": {
     "Awk": 5891,
-    "Batchfile": 17285,
+    "Batchfile": 31836,
     "CSS": 113112,
     "Dockerfile": 6020,
     "HTML": 245168,
     "Java": 2717,
-    "JavaScript": 1220277,
-    "Mermaid": 21756,
+    "JavaScript": 2192051,
+    "Lean": 60774,
+    "Mermaid": 30695,
     "PLpgSQL": 10972,
     "PowerShell": 960,
-    "Python": 354234,
+    "Python": 361115,
     "Rust": 149003,
-    "Shell": 115626,
+    "Shell": 133653,
     "TLA": 30612,
-    "TypeScript": 1495170
+    "TypeScript": 1838717
   },
   "login": "caml07",
   "merged_prs": 7,
-  "public_commits": 355,
+  "public_commits": 392,
   "public_prs": 10,
-  "public_repos": 12,
+  "public_repos": 13,
   "recent_commits": [
     {
-      "message": "docs(cloud): record authorized residual AWS cleanup",
-      "repo": "FixIt",
-      "sha": "6af183c",
-      "url": "https://github.com/caml07/FixIt/commit/6af183c3b858feba5eb82091478026cbabb9a5f4"
-    },
-    {
-      "message": "docs(cloud): record verified scheduled teardown and retained resources",
-      "repo": "FixIt",
-      "sha": "bc3e457",
-      "url": "https://github.com/caml07/FixIt/commit/bc3e457338987a53023b539d3b5a111274290b4b"
-    },
-    {
-      "message": "chore: actualizar CamSkills y reconciliar forks de Impeccable",
+      "message": "docs(upstream): record December sync and curated integrations",
       "repo": "camskills",
-      "sha": "926366b",
-      "url": "https://github.com/caml07/camskills/commit/926366be6e3f2f3e6ad761bee0e1da1fef977ae4"
+      "sha": "13f91cc",
+      "url": "https://github.com/caml07/camskills/commit/13f91cc10cfbbbc8a32356e9a1b108e2d791ad4c"
     },
     {
-      "message": "docs: consolidar runbook, arquitectura web y cloud para entrega final",
-      "repo": "FixIt",
-      "sha": "a8841e5",
-      "url": "https://github.com/caml07/FixIt/commit/a8841e5615ccbe99a4dd1246dde4a38b3d769575"
+      "message": "docs(codex): document portable Ponytail invocation",
+      "repo": "camskills",
+      "sha": "9c1b100",
+      "url": "https://github.com/caml07/camskills/commit/9c1b1000d80807238209b8daad8993d87ffc382f"
     },
     {
-      "message": "docs(cloud): consolidar evidencia final, costos, arquitectura y entrega",
-      "repo": "FixIt",
-      "sha": "b2b9ac2",
-      "url": "https://github.com/caml07/FixIt/commit/b2b9ac2b99f294de7e8b8a5c9af9008fb75857ea"
+      "message": "docs(install): document standalone Ponytail installation",
+      "repo": "camskills",
+      "sha": "3af6c56",
+      "url": "https://github.com/caml07/camskills/commit/3af6c56feb471ef987ddee51fe20f9a90f2afea0"
     },
     {
-      "message": "feat(cloud): registrar runtime Fargate, t\u00fanel HTTPS, migraci\u00f3n y recuperaci\u00f3n",
-      "repo": "FixIt",
-      "sha": "3f6145a",
-      "url": "https://github.com/caml07/FixIt/commit/3f6145af66b776ff14d1cc46fde4ee3ab1f995b8"
+      "message": "docs(catalog): describe Ponytail collection",
+      "repo": "camskills",
+      "sha": "372d33c",
+      "url": "https://github.com/caml07/camskills/commit/372d33c61c801131850a1098e3c0ffe70a293646"
     },
     {
-      "message": "merge: integrar contrato 0.7.0 y administraci\u00f3n de roles para demo cloud",
-      "repo": "FixIt",
-      "sha": "da560cc",
-      "url": "https://github.com/caml07/FixIt/commit/da560ccfda2ab9499ef0bb56fd790b27a42c6e52"
+      "message": "docs(ai-native-workflow): use Ponytail across agents",
+      "repo": "camskills",
+      "sha": "18655d9",
+      "url": "https://github.com/caml07/camskills/commit/18655d92dcef36c48f0e686b123223f70deb9db6"
+    },
+    {
+      "message": "feat(cam-route): route portable Ponytail and security reviews",
+      "repo": "camskills",
+      "sha": "76b68a4",
+      "url": "https://github.com/caml07/camskills/commit/76b68a4bfb78916f557abdcf6e914854cc723054"
+    },
+    {
+      "message": "chore(skill-updater): register Ponytail and pin upstream revisions",
+      "repo": "camskills",
+      "sha": "3fad1ba",
+      "url": "https://github.com/caml07/camskills/commit/3fad1ba3b2903d394c6518300e45a1e2b50eeb4a"
     }
   ],
   "recent_prs": [
@@ -786,6 +787,12 @@
       "language": null,
       "name": "Suwayomi-WebUI",
       "url": "https://github.com/caml07/Suwayomi-WebUI"
+    },
+    {
+      "fork": true,
+      "language": null,
+      "name": "takt-op-offline-server",
+      "url": "https://github.com/caml07/takt-op-offline-server"
     },
     {
       "fork": false,
