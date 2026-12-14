@@ -632,10 +632,11 @@
     "2026-12-10": 0,
     "2026-12-11": 1,
     "2026-12-12": 3,
-    "2026-12-13": 1
+    "2026-12-13": 1,
+    "2026-12-14": 0
   },
   "forks": 5,
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-14",
   "languages": {
     "Awk": 5891,
     "Batchfile": 31836,
@@ -647,60 +648,60 @@
     "Lean": 60774,
     "Mermaid": 30695,
     "PLpgSQL": 10972,
-    "PowerShell": 960,
-    "Python": 361115,
+    "PowerShell": 63881,
+    "Python": 377974,
     "Rust": 149003,
-    "Shell": 133653,
+    "Shell": 216489,
     "TLA": 30612,
     "TypeScript": 1838717
   },
   "login": "caml07",
   "merged_prs": 7,
-  "public_commits": 392,
+  "public_commits": 398,
   "public_prs": 10,
   "public_repos": 13,
   "recent_commits": [
+    {
+      "message": "feat(cam-route): route static reverse engineering tasks",
+      "repo": "camskills",
+      "sha": "3426142",
+      "url": "https://github.com/caml07/camskills/commit/3426142720205e8e3ba59b8c694209c50410083d"
+    },
+    {
+      "message": "docs(catalog): register reverse engineering collection",
+      "repo": "camskills",
+      "sha": "5812039",
+      "url": "https://github.com/caml07/camskills/commit/58120397cde3e530a7ddc5b51821f968be2488d3"
+    },
+    {
+      "message": "chore(upstream): pin reviewed reverse engineering sources",
+      "repo": "camskills",
+      "sha": "95c1103",
+      "url": "https://github.com/caml07/camskills/commit/95c1103d98eaef1412ae7d508edcbe6a80112cc7"
+    },
+    {
+      "message": "feat(reverse): add standalone hex viewer skill",
+      "repo": "camskills",
+      "sha": "997ebc0",
+      "url": "https://github.com/caml07/camskills/commit/997ebc062dc78bfc49cb06f2fb8bb262b7c220db"
+    },
+    {
+      "message": "feat(reverse): add standalone binary triage skill",
+      "repo": "camskills",
+      "sha": "3bf7f9c",
+      "url": "https://github.com/caml07/camskills/commit/3bf7f9cc10d61b2ee69b8fd99b02cbd3f01be8d8"
+    },
+    {
+      "message": "feat(reverse): add portable Android reverse engineering skill",
+      "repo": "camskills",
+      "sha": "ef1729d",
+      "url": "https://github.com/caml07/camskills/commit/ef1729d994825729227724aaf300b3ff3855ee3c"
+    },
     {
       "message": "docs(upstream): record December sync and curated integrations",
       "repo": "camskills",
       "sha": "13f91cc",
       "url": "https://github.com/caml07/camskills/commit/13f91cc10cfbbbc8a32356e9a1b108e2d791ad4c"
-    },
-    {
-      "message": "docs(codex): document portable Ponytail invocation",
-      "repo": "camskills",
-      "sha": "9c1b100",
-      "url": "https://github.com/caml07/camskills/commit/9c1b1000d80807238209b8daad8993d87ffc382f"
-    },
-    {
-      "message": "docs(install): document standalone Ponytail installation",
-      "repo": "camskills",
-      "sha": "3af6c56",
-      "url": "https://github.com/caml07/camskills/commit/3af6c56feb471ef987ddee51fe20f9a90f2afea0"
-    },
-    {
-      "message": "docs(catalog): describe Ponytail collection",
-      "repo": "camskills",
-      "sha": "372d33c",
-      "url": "https://github.com/caml07/camskills/commit/372d33c61c801131850a1098e3c0ffe70a293646"
-    },
-    {
-      "message": "docs(ai-native-workflow): use Ponytail across agents",
-      "repo": "camskills",
-      "sha": "18655d9",
-      "url": "https://github.com/caml07/camskills/commit/18655d92dcef36c48f0e686b123223f70deb9db6"
-    },
-    {
-      "message": "feat(cam-route): route portable Ponytail and security reviews",
-      "repo": "camskills",
-      "sha": "76b68a4",
-      "url": "https://github.com/caml07/camskills/commit/76b68a4bfb78916f557abdcf6e914854cc723054"
-    },
-    {
-      "message": "chore(skill-updater): register Ponytail and pin upstream revisions",
-      "repo": "camskills",
-      "sha": "3fad1ba",
-      "url": "https://github.com/caml07/camskills/commit/3fad1ba3b2903d394c6518300e45a1e2b50eeb4a"
     }
   ],
   "recent_prs": [
