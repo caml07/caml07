@@ -127,7 +127,7 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 
 ```text
 Sun  ·············░···········░······░·░····░░······░░▒░░░
-     ············░░··░··░·····░·····░··░··░···░···░░░░░·▓
+     ············░░··░··░·····░·····░··░··░···░···░░░░░·▓·
 Tue  ···········░·░··░··░·············░·▒░░··░····░░░░··█
      ···········░···░░··················░·░░·······░░░░░█
 Thu  ·············░·░░░············░···░····░·░······░░·█
@@ -192,5 +192,5 @@ Shell          #                      4.0%
 
 <div align="center">
 <sub>まだ探索中。</sub><br>
-<sub>GitHub data refreshed 2026-12-20 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
+<sub>GitHub data refreshed 2026-12-21 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
 </div>
