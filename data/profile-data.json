@@ -634,34 +634,41 @@
     "2026-12-19": 1,
     "2026-12-20": 4,
     "2026-12-21": 3,
-    "2026-12-22": 0
+    "2026-12-22": 1,
+    "2026-12-23": 0
   },
   "forks": 5,
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "languages": {
     "Awk": 5891,
-    "Batchfile": 31836,
+    "Batchfile": 32341,
     "CSS": 113112,
     "Dockerfile": 6020,
     "HTML": 245168,
     "Java": 2717,
-    "JavaScript": 2192051,
+    "JavaScript": 2523303,
     "Lean": 60774,
     "Mermaid": 30695,
     "PLpgSQL": 10972,
-    "PowerShell": 63881,
-    "Python": 377974,
+    "PowerShell": 71768,
+    "Python": 380732,
     "Rust": 149003,
-    "Shell": 216489,
+    "Shell": 229266,
     "TLA": 30612,
-    "TypeScript": 1838717
+    "TypeScript": 1860125
   },
   "login": "caml07",
   "merged_prs": 7,
-  "public_commits": 398,
+  "public_commits": 399,
   "public_prs": 10,
   "public_repos": 13,
   "recent_commits": [
+    {
+      "message": "feat(camskills): sync upstream and support Claude Code",
+      "repo": "camskills",
+      "sha": "2c06b5a",
+      "url": "https://github.com/caml07/camskills/commit/2c06b5a10f09bc052d45fb7b5f1865ca84947e13"
+    },
     {
       "message": "feat(cam-route): route static reverse engineering tasks",
       "repo": "camskills",
@@ -697,12 +704,6 @@
       "repo": "camskills",
       "sha": "ef1729d",
       "url": "https://github.com/caml07/camskills/commit/ef1729d994825729227724aaf300b3ff3855ee3c"
-    },
-    {
-      "message": "docs(upstream): record December sync and curated integrations",
-      "repo": "camskills",
-      "sha": "13f91cc",
-      "url": "https://github.com/caml07/camskills/commit/13f91cc10cfbbbc8a32356e9a1b108e2d791ad4c"
     }
   ],
   "recent_prs": [

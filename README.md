@@ -19,7 +19,7 @@ rice    : iNiR
 shell   : fish
 notes   : Obsidian
 focus   : open source / research</pre></td>
-<td width="50%" valign="middle"><a href="https://github.com/caml07?tab=overview"><img src="assets/github-stats.png" width="100%" alt="GitHub stats: 398 commits, 10 pull requests, 7 merged prs, 13 repositories, 5 owned forks, 6 stars earned. Public contribution history."></a></td>
+<td width="50%" valign="middle"><a href="https://github.com/caml07?tab=overview"><img src="assets/github-stats.png" width="100%" alt="GitHub stats: 399 commits, 10 pull requests, 7 merged prs, 13 repositories, 5 owned forks, 6 stars earned. Public contribution history."></a></td>
 </tr>
 </table>
 
@@ -121,15 +121,15 @@ A local-first Obsidian vault for exploring the world of Obsidian Soundfields. I 
 <details>
 <summary>Contribution history and counts (text)</summary>
 
-**398** commits | **10** pull requests | **7** merged prs | **13** repositories | **5** owned forks | **6** stars earned
+**399** commits | **10** pull requests | **7** merged prs | **13** repositories | **5** owned forks | **6** stars earned
 
 #### Contribution history
 
 ```text
 Sun  ·············░···········░······░·░····░░······░░▒░░█
      ············░░··░··░·····░·····░··░··░···░···░░░░░·▒▓
-Tue  ···········░·░··░··░·············░·░░░··░····░░░░··▓·
-     ···········░···░░··················░·░░·······░░░░░▓
+Tue  ···········░·░··░··░·············░·░░░··░····░░░░··▓░
+     ···········░···░░··················░·░░·······░░░░░▓·
 Thu  ·············░·░░░············░···░····░·░······░░·▓
      ···············░······························░░░·░▒
 Sat  ············░·░··░····················░░···░·░··░░░░
@@ -140,11 +140,11 @@ Sat  ············░·░··░··················
 
 #### Recent commits
 
+- [`2c06b5a`](https://github.com/caml07/camskills/commit/2c06b5a10f09bc052d45fb7b5f1865ca84947e13) · camskills · feat(camskills): sync upstream and support Claude Code
 - [`3426142`](https://github.com/caml07/camskills/commit/3426142720205e8e3ba59b8c694209c50410083d) · camskills · feat(cam-route): route static reverse engineering tasks
 - [`5812039`](https://github.com/caml07/camskills/commit/58120397cde3e530a7ddc5b51821f968be2488d3) · camskills · docs(catalog): register reverse engineering collection
 - [`95c1103`](https://github.com/caml07/camskills/commit/95c1103d98eaef1412ae7d508edcbe6a80112cc7) · camskills · chore(upstream): pin reviewed reverse engineering sources
 - [`997ebc0`](https://github.com/caml07/camskills/commit/997ebc062dc78bfc49cb06f2fb8bb262b7c220db) · camskills · feat(reverse): add standalone hex viewer skill
-- [`3bf7f9c`](https://github.com/caml07/camskills/commit/3bf7f9cc10d61b2ee69b8fd99b02cbd3f01be8d8) · camskills · feat(reverse): add standalone binary triage skill
 
 #### Recent pull requests
 
@@ -156,10 +156,10 @@ Sat  ············░·░··░··················
 #### Languages
 
 ```text
-JavaScript     ########              40.8%
-TypeScript     #######               34.2%
-Python         #                      7.0%
-HTML           #                      4.6%
+JavaScript     #########             43.9%
+TypeScript     ######                32.3%
+Python         #                      6.6%
+HTML           #                      4.3%
 Shell          #                      4.0%
 ```
 <sub>Language bytes in original public repositories; forks excluded.</sub>
@@ -192,5 +192,5 @@ Shell          #                      4.0%
 
 <div align="center">
 <sub>まだ探索中。</sub><br>
-<sub>GitHub data refreshed 2026-12-22 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
+<sub>GitHub data refreshed 2026-12-23 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
 </div>
