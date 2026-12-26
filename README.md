@@ -132,7 +132,7 @@ Tue  ···········░·░··░··░·············░·
      ···········░···░░··················░·░░·······░░░░░▓█
 Thu  ·············░·░░░············░···░····░·░······░░·▓▒
      ···············░······························░░░·░▒·
-Sat  ············░·░··░····················░░···░·░··░░░░
+Sat  ············░·░··░····················░░···░·░··░░░░·
 ```
 <sub>Public profile calendar · low ·░▒▓█ high</sub>
 
@@ -192,5 +192,5 @@ Shell          #                      4.0%
 
 <div align="center">
 <sub>まだ探索中。</sub><br>
-<sub>GitHub data refreshed 2026-12-25 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
+<sub>GitHub data refreshed 2026-12-26 UTC · <a href="assets/SOURCES.md">Artwork credits</a></sub>
 </div>
